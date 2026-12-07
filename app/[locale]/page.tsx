@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Ban, Smartphone, WifiOff } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Ban, Check, Smartphone, WifiOff } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import { PhoneShot } from "@/components/site/phone-shot";
@@ -9,6 +11,7 @@ import { getDictionary } from "@/data/dictionary";
 import { getProducts } from "@/data/products";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getLocalizedHref, isValidLocale, type Locale } from "@/lib/i18n";
+import { assetPath, formatMxn } from "@/lib/utils";
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
@@ -68,6 +71,17 @@ export default async function HomePage({ params }: HomePageProps) {
                 {home.heroSecondaryCta}
               </Button>
             </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+              {home.heroHighlights.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-1.5 text-sm font-medium text-slate-700"
+                >
+                  <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div
@@ -107,12 +121,72 @@ export default async function HomePage({ params }: HomePageProps) {
               product={product}
               viewDetailsLabel={ui.viewDetails}
               comingSoonLabel={ui.comingSoon}
+              oneTimeLabel={ui.oneTimePayment}
             />
           ))}
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-slate-50">
+      <section className="bg-slate-900">
+        <div className="container-shell grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              {home.pricingTitle}
+            </h2>
+            <p className="mt-4 max-w-xl text-lg leading-8 text-slate-300">
+              {home.pricingDescription}
+            </p>
+            <ul className="mt-8 space-y-3">
+              {home.pricingPoints.map((point) => (
+                <li key={point} className="flex items-center gap-3 text-slate-200">
+                  <Check className="h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ul className="divide-y divide-slate-100 rounded-xl bg-white">
+            {products
+              .filter((product) => product.priceMxn)
+              .map((product) => (
+                <li key={product.slug}>
+                  <Link
+                    href={product.productHref}
+                    className="flex items-center gap-4 px-5 py-4 hover:bg-slate-50 sm:px-6"
+                  >
+                    {product.iconPath ? (
+                      <Image
+                        src={assetPath(product.iconPath)}
+                        alt=""
+                        width={44}
+                        height={44}
+                        className="h-11 w-11 rounded-[11px]"
+                      />
+                    ) : null}
+                    <span className="flex-1">
+                      <span className="block font-semibold text-slate-900">
+                        {product.name}
+                      </span>
+                      <span className="block text-sm text-slate-500">
+                        {product.audience}
+                      </span>
+                    </span>
+                    <span className="text-right">
+                      <span className="block font-semibold text-slate-900">
+                        {formatMxn(product.priceMxn!)}
+                      </span>
+                      <span className="block text-xs text-slate-500">
+                        {ui.oneTimePayment}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-slate-50">
         <div className="container-shell py-16 sm:py-20">
           <h2 className="text-3xl font-semibold tracking-tight text-slate-900">
             {home.principlesTitle}

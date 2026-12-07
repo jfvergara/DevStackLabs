@@ -28,12 +28,18 @@ export type Dictionary = {
     comingSoon: string;
     support: string;
     privacy: string;
+    oneTimePayment: string;
+    priceNote: string;
   };
   home: {
     heroTitle: string;
     heroDescription: string;
     heroPrimaryCta: string;
     heroSecondaryCta: string;
+    heroHighlights: string[];
+    pricingTitle: string;
+    pricingDescription: string;
+    pricingPoints: string[];
     productsTitle: string;
     productsDescription: string;
     principlesTitle: string;
@@ -79,6 +85,12 @@ export type Dictionary = {
     screenshotsTitle: string;
     downloadTitle: string;
     downloadDescription: string;
+    priceDetail: string;
+    pricingTitle: string;
+    pricingCompare: string;
+    pricingPoints: string[];
+    faqTitle: string;
+    faq: { question: string; answer: string }[];
     helpTitle: string;
     notFoundTitle: string;
   };
@@ -156,13 +168,24 @@ const dictionaries: Record<Locale, Dictionary> = {
       comingSoon: "Coming soon",
       support: "Support",
       privacy: "Privacy",
+      oneTimePayment: "one-time payment",
+      priceNote: "Price in Mexico. The App Store shows the price for your country.",
     },
     home: {
       heroTitle: "Simple software for real businesses.",
       heroDescription:
-        "We build apps to quote, estimate, and invoice from your phone, made for contractors, auto shops, and flower shops. We also build custom software for companies.",
+        "Apps to quote, estimate, and invoice from your phone, made for contractors, auto shops, and flower shops. You pay once and that's it: no subscriptions, no monthly fees.",
       heroPrimaryCta: "See our apps",
       heroSecondaryCta: "Talk about your project",
+      heroHighlights: ["One-time payment", "No subscriptions", "Try it free"],
+      pricingTitle: "Pay once. No subscriptions.",
+      pricingDescription:
+        "Most business apps charge you every month, whether you use them or not. Ours don't. Try the app with your first document, and if it works for you, unlock it with a single payment.",
+      pricingPoints: [
+        "No monthly fees or annual renewals",
+        "No automatic charges to your card",
+        "Unlimited documents after you unlock it",
+      ],
       productsTitle: "Our apps",
       productsDescription:
         "Each app is built for one trade, with the words and details that trade uses every day.",
@@ -273,7 +296,40 @@ const dictionaries: Record<Locale, Dictionary> = {
       privacyTitle: "Your information stays with you",
       screenshotsTitle: "Inside the app",
       downloadTitle: "Download {name}",
-      downloadDescription: "Works offline, with no ads and no accounts.",
+      downloadDescription:
+        "Try it free. If it works for you, pay {price} once.",
+      priceDetail: "Your first document is free. Then you pay once and it's unlocked.",
+      pricingTitle: "One price, paid once",
+      pricingCompare:
+        "If you paid $100 a month for an app, that would be $1,200 a year. With {name} you pay {price} once and that's it.",
+      pricingPoints: [
+        "Download it and create your first document for free",
+        "Unlock it with one payment of {price}",
+        "No subscription, no renewals, no hidden fees",
+      ],
+      faqTitle: "Frequently asked questions",
+      faq: [
+        {
+          question: "Do I have to pay every month?",
+          answer:
+            "No. {name} has no subscription. You pay {price} once and you can create as many documents as you need.",
+        },
+        {
+          question: "Can I try it before paying?",
+          answer:
+            "Yes. Download it for free and create your first document without paying. If it works for you, unlock it from inside the app.",
+        },
+        {
+          question: "What if I change phones?",
+          answer:
+            "Your purchase is tied to your Apple account. On the new phone, open the app and tap \"Recuperar desbloqueo\" to restore it at no cost.",
+        },
+        {
+          question: "Are there ads or extra charges?",
+          answer:
+            "No. No advertising, no automatic renewals, and no extra charges.",
+        },
+      ],
       helpTitle: "Questions about the app?",
       notFoundTitle: "Product not found",
     },
@@ -357,13 +413,24 @@ const dictionaries: Record<Locale, Dictionary> = {
       comingSoon: "Próximamente",
       support: "Soporte",
       privacy: "Privacidad",
+      oneTimePayment: "pago único",
+      priceNote: "Precio en México.",
     },
     home: {
       heroTitle: "Software sencillo para negocios reales.",
       heroDescription:
-        "Hacemos apps para cotizar, presupuestar y facturar desde el celular, pensadas para contratistas, talleres y florerías. También desarrollamos software a la medida para empresas.",
+        "Apps para cotizar, presupuestar y facturar desde el celular, pensadas para contratistas, talleres y florerías. Pagas una sola vez y listo: sin suscripciones ni mensualidades.",
       heroPrimaryCta: "Ver nuestras apps",
       heroSecondaryCta: "Hablemos de tu proyecto",
+      heroHighlights: ["Un solo pago", "Sin suscripciones", "Prueba gratis"],
+      pricingTitle: "Pagas una vez. Sin suscripciones.",
+      pricingDescription:
+        "Muchas apps para negocio te cobran cada mes, las uses o no. Las nuestras no. Prueba la app con tu primer documento y, si te sirve, la desbloqueas con un solo pago.",
+      pricingPoints: [
+        "Sin mensualidades ni renovaciones anuales",
+        "Sin cargos automáticos a tu tarjeta",
+        "Documentos ilimitados después de desbloquearla",
+      ],
       productsTitle: "Nuestras apps",
       productsDescription:
         "Cada app está hecha para un oficio, con las palabras y los datos que ese oficio usa todos los días.",
@@ -474,7 +541,40 @@ const dictionaries: Record<Locale, Dictionary> = {
       privacyTitle: "Tu información se queda contigo",
       screenshotsTitle: "Así se ve la app",
       downloadTitle: "Descarga {name}",
-      downloadDescription: "Funciona sin internet, sin publicidad y sin cuentas.",
+      downloadDescription:
+        "Pruébala gratis. Si te sirve, pagas {price} una sola vez.",
+      priceDetail: "Tu primer documento es gratis. Después pagas una vez y queda desbloqueada.",
+      pricingTitle: "Un precio, una sola vez",
+      pricingCompare:
+        "Si pagaras $100 al mes por una app, al año serían $1,200. Con {name} pagas {price} una vez y listo.",
+      pricingPoints: [
+        "Descárgala y crea tu primer documento gratis",
+        "Desbloquéala con un solo pago de {price}",
+        "Sin suscripción, sin renovaciones y sin cargos escondidos",
+      ],
+      faqTitle: "Preguntas frecuentes",
+      faq: [
+        {
+          question: "¿Tengo que pagar cada mes?",
+          answer:
+            "No. {name} no tiene suscripción. Pagas {price} una sola vez y puedes crear todos los documentos que necesites.",
+        },
+        {
+          question: "¿Puedo probarla antes de pagar?",
+          answer:
+            "Sí. Descárgala gratis y crea tu primer documento sin pagar. Si te sirve, la desbloqueas desde la misma app.",
+        },
+        {
+          question: "¿Qué pasa si cambio de celular?",
+          answer:
+            "Tu compra queda ligada a tu cuenta de Apple. En el celular nuevo, abre la app y toca «Recuperar desbloqueo» para recuperarla sin volver a pagar.",
+        },
+        {
+          question: "¿Tiene anuncios o cobros extra?",
+          answer:
+            "No. Sin publicidad, sin renovaciones automáticas y sin cargos adicionales.",
+        },
+      ],
       helpTitle: "¿Dudas sobre la app?",
       notFoundTitle: "Producto no encontrado",
     },

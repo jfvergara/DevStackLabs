@@ -11,3 +11,8 @@ export function assetPath(path: string): string {
   if (!base || !path.startsWith("/")) return path;
   return `${base}${path}`;
 }
+
+/** Formats a peso amount as "$249 MXN". */
+export function formatMxn(amount: number): string {
+  return `$${amount.toLocaleString("es-MX")} MXN`;
+}

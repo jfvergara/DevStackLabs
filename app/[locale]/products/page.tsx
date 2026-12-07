@@ -56,6 +56,7 @@ export default async function ProductsPage({ params }: ProductsPageProps) {
               product={product}
               viewDetailsLabel={ui.viewDetails}
               comingSoonLabel={ui.comingSoon}
+              oneTimeLabel={ui.oneTimePayment}
             />
           ))}
         </div>
