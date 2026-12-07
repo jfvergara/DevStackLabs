@@ -179,7 +179,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     productsPage: {
       metaTitle: "Products",
       metaDescription:
-        "Software products by DevStack Labs: live apps, beta platforms, and SaaS.",
+        "Mobile apps by DevStack Labs: quotes, estimates, and invoices for trades and small businesses.",
       title: "Products",
       description: "Software we build and publish.",
       catalogTitle: "Our products",
@@ -376,7 +376,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     productsPage: {
       metaTitle: "Productos",
       metaDescription:
-        "Productos de software de DevStack Labs: apps activas, plataformas beta y SaaS.",
+        "Apps móviles de DevStack Labs: cotizaciones, presupuestos y facturas para oficios y pequeños negocios.",
       title: "Productos",
       description: "Software que construimos y publicamos.",
       catalogTitle: "Nuestros productos",
