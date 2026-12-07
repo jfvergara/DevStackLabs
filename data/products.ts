@@ -1,5 +1,7 @@
 import { getLocalizedHref, type Locale } from "@/lib/i18n";
 
+import priceData from "./prices.json";
+
 export type ProductStatus = "live" | "beta" | "comingSoon";
 
 type ProductLocaleContent = {
@@ -30,11 +32,6 @@ type ProductRecord = {
   secondaryCtaPath?: string;
   /** Optional app/product icon path (e.g. /obraclaro-icon.png). */
   iconPath?: string;
-  /**
-   * One-time unlock price in MXN ("Desbloqueo completo" in-app purchase).
-   * Keep in sync with App Store Connect. The first document is free.
-   */
-  priceMxn?: number;
   content: Record<Locale, ProductLocaleContent>;
 };
 
@@ -50,7 +47,8 @@ export type Product = {
   secondaryCtaHref?: string;
   /** When set, shown on product card and detail page. */
   iconPath?: string;
-  priceMxn?: number;
+  /** One-time unlock price per App Store country, from data/prices.json. */
+  prices?: Record<string, string>;
 } & ProductLocaleContent;
 
 const productRecords: ProductRecord[] = [
@@ -62,7 +60,6 @@ const productRecords: ProductRecord[] = [
     demoHref: "https://apps.apple.com/app/obraclaro/id6760685801",
     secondaryCtaPath: "/products/obraclaro/soporte",
     iconPath: "/obraclaro-icon.png",
-    priceMxn: 99,
     content: {
       en: {
         audience: "For contractors and service businesses",
@@ -165,12 +162,11 @@ const productRecords: ProductRecord[] = [
     name: "Taller Pro",
     status: "live",
     techStack: ["iOS", "Android", "React Native"],
-    demoHref: "https://apps.apple.com/mx/app/taller-pro/id6776840314",
+    demoHref: "https://apps.apple.com/app/taller-pro/id6776840314",
     // TODO: add once the Play Store listing is public (com.tallerpro.app returns 404 as of 2026-12-07):
     // playStoreHref: "https://play.google.com/store/apps/details?id=com.tallerpro.app",
     secondaryCtaPath: "/products/tallerpro/soporte",
     iconPath: "/tallerpro-icon.png",
-    priceMxn: 249,
     content: {
       en: {
         audience: "For auto workshops",
@@ -278,10 +274,9 @@ const productRecords: ProductRecord[] = [
     // TODO: add once the Play Store listing is published:
     // playStoreHref: "https://play.google.com/store/apps/details?id=com.floreriapro.app"
     // plus playStoreCtaLabel in both locales.
-    demoHref: "https://apps.apple.com/mx/app/florer%C3%ADa-pro/id6808008218",
+    demoHref: "https://apps.apple.com/app/florer%C3%ADa-pro/id6808008218",
     secondaryCtaPath: "/products/floreriapro/soporte",
     iconPath: "/floreriapro-icon.png",
-    priceMxn: 99,
     content: {
       en: {
         audience: "For flower shops",
@@ -397,7 +392,7 @@ export function getProducts(locale: Locale): Product[] {
       ? getLocalizedHref(locale, product.secondaryCtaPath)
       : undefined,
     iconPath: product.iconPath,
-    priceMxn: product.priceMxn,
+    prices: (priceData.prices as Record<string, Record<string, string>>)[product.slug],
     ...product.content[locale],
   }));
 }

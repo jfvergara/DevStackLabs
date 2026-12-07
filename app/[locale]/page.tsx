@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Ban, Check, Smartphone, WifiOff } from "lucide-react";
 import { notFound } from "next/navigation";
 
+import { LocalPrice } from "@/components/site/local-price";
 import { PhoneShot } from "@/components/site/phone-shot";
 import { ProductCard } from "@/components/site/product-card";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,7 @@ import { getDictionary } from "@/data/dictionary";
 import { getProducts } from "@/data/products";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getLocalizedHref, isValidLocale, type Locale } from "@/lib/i18n";
-import { assetPath, formatMxn } from "@/lib/utils";
+import { assetPath } from "@/lib/utils";
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
@@ -119,9 +120,8 @@ export default async function HomePage({ params }: HomePageProps) {
             <ProductCard
               key={product.slug}
               product={product}
-              viewDetailsLabel={ui.viewDetails}
-              comingSoonLabel={ui.comingSoon}
-              oneTimeLabel={ui.oneTimePayment}
+              locale={currentLocale}
+              labels={ui}
             />
           ))}
         </div>
@@ -147,7 +147,7 @@ export default async function HomePage({ params }: HomePageProps) {
           </div>
           <ul className="divide-y divide-slate-100 rounded-xl bg-white">
             {products
-              .filter((product) => product.priceMxn)
+              .filter((product) => product.status === "live")
               .map((product) => (
                 <li key={product.slug}>
                   <Link
@@ -171,14 +171,12 @@ export default async function HomePage({ params }: HomePageProps) {
                         {product.audience}
                       </span>
                     </span>
-                    <span className="text-right">
-                      <span className="block font-semibold text-slate-900">
-                        {formatMxn(product.priceMxn!)}
-                      </span>
-                      <span className="block text-xs text-slate-500">
-                        {ui.oneTimePayment}
-                      </span>
-                    </span>
+                    <LocalPrice
+                      prices={product.prices}
+                      locale={currentLocale}
+                      labels={ui}
+                      variant="stacked"
+                    />
                   </Link>
                 </li>
               ))}

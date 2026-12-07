@@ -54,9 +54,8 @@ export default async function ProductsPage({ params }: ProductsPageProps) {
             <ProductCard
               key={product.slug}
               product={product}
-              viewDetailsLabel={ui.viewDetails}
-              comingSoonLabel={ui.comingSoon}
-              oneTimeLabel={ui.oneTimePayment}
+              locale={currentLocale}
+              labels={ui}
             />
           ))}
         </div>

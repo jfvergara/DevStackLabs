@@ -4,6 +4,9 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  # Weekly rebuild so App Store prices on the site stay current.
+  schedule:
+    - cron: "0 12 * * 1"
 
 permissions:
   contents: read
@@ -28,6 +31,11 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Update App Store prices
+        # Never blocks the deploy: unread prices keep their last value.
+        continue-on-error: true
+        run: node scripts/fetch-prices.mjs
 
       - name: Build
         run: npm run build

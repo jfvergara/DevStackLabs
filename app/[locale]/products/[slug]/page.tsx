@@ -4,13 +4,14 @@ import Link from "next/link";
 import { Check, ChevronRight, ShieldCheck } from "lucide-react";
 import { notFound } from "next/navigation";
 
+import { LocalPrice } from "@/components/site/local-price";
 import { PhoneShot } from "@/components/site/phone-shot";
 import { StoreButtons } from "@/components/site/store-buttons";
 import { fill, getDictionary } from "@/data/dictionary";
 import { getAllProductSlugs, getProductBySlug } from "@/data/products";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getLocalizedHref, isValidLocale, locales, type Locale } from "@/lib/i18n";
-import { assetPath, formatMxn } from "@/lib/utils";
+import { assetPath } from "@/lib/utils";
 
 type ProductPageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -59,13 +60,11 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale,
     title: productTitles[product.slug]?.[locale] ?? product.name,
-    description: product.priceMxn
-      ? `${product.shortDescription} ${
-          locale === "es"
-            ? `Pago único de ${formatMxn(product.priceMxn)}, sin suscripción.`
-            : `One-time payment of ${formatMxn(product.priceMxn)}, no subscription.`
-        }`
-      : product.shortDescription,
+    description: `${product.shortDescription} ${
+      locale === "es"
+        ? "Pago único, sin suscripción."
+        : "One-time payment, no subscription."
+    }`,
     path: `/products/${product.slug}`,
   });
 }
@@ -105,8 +104,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     `/products/${product.slug}/privacidad`,
   );
   const heroShot = product.screenshots[0];
-  const price = product.priceMxn ? formatMxn(product.priceMxn) : "";
-  const values = { name: product.name, price };
+  const live = product.status === "live";
+  const values = { name: product.name };
 
   return (
     <>
@@ -160,17 +159,15 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             <p className="mt-4 text-base leading-7 text-slate-600">
               {product.overview}
             </p>
-            {price ? (
+            {live ? (
               <div className="mt-8">
-                <p className="flex items-baseline gap-2">
-                  <span className="text-3xl font-semibold tracking-tight text-slate-900">
-                    {price}
-                  </span>
-                  <span className="text-base font-medium text-slate-600">
-                    {ui.oneTimePayment}
-                  </span>
-                </p>
-                <p className="mt-1 text-sm text-slate-500">
+                <LocalPrice
+                  prices={product.prices}
+                  locale={currentLocale}
+                  labels={ui}
+                  variant="large"
+                />
+                <p className="mt-2 text-sm text-slate-600">
                   {productDetail.priceDetail}
                 </p>
               </div>
@@ -290,7 +287,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </ul>
       </section>
 
-      {price ? (
+      {live ? (
         <section className="border-y border-slate-200 bg-slate-50">
           <div className="container-shell grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
             <div>
@@ -302,12 +299,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </p>
               <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
                 <p className="text-sm font-medium text-slate-500">{product.name}</p>
-                <p className="mt-1 flex items-baseline gap-2">
-                  <span className="text-4xl font-semibold tracking-tight text-slate-900">
-                    {price}
-                  </span>
-                  <span className="text-slate-600">{ui.oneTimePayment}</span>
-                </p>
+                <LocalPrice
+                  prices={product.prices}
+                  locale={currentLocale}
+                  labels={ui}
+                  variant="large"
+                  className="mt-1"
+                />
                 <ul className="mt-6 space-y-3">
                   {productDetail.pricingPoints.map((point) => (
                     <li key={point} className="flex gap-3 text-[15px] text-slate-700">
@@ -316,7 +314,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 text-xs text-slate-500">{ui.priceNote}</p>
               </div>
             </div>
 

@@ -29,7 +29,10 @@ export type Dictionary = {
     support: string;
     privacy: string;
     oneTimePayment: string;
-    priceNote: string;
+    oneTimeTitle: string;
+    noSubscription: string;
+    priceIn: string;
+    priceFallback: string;
   };
   home: {
     heroTitle: string;
@@ -169,7 +172,10 @@ const dictionaries: Record<Locale, Dictionary> = {
       support: "Support",
       privacy: "Privacy",
       oneTimePayment: "one-time payment",
-      priceNote: "Price in Mexico. The App Store shows the price for your country.",
+      oneTimeTitle: "One-time payment",
+      noSubscription: "no subscription",
+      priceIn: "App Store price in {country}.",
+      priceFallback: "See the price in your currency on the App Store.",
     },
     home: {
       heroTitle: "Simple software for real businesses.",
@@ -297,14 +303,14 @@ const dictionaries: Record<Locale, Dictionary> = {
       screenshotsTitle: "Inside the app",
       downloadTitle: "Download {name}",
       downloadDescription:
-        "Try it free. If it works for you, pay {price} once.",
+        "Try it free. If it works for you, you pay once.",
       priceDetail: "Your first document is free. Then you pay once and it's unlocked.",
       pricingTitle: "One price, paid once",
       pricingCompare:
-        "If you paid $100 a month for an app, that would be $1,200 a year. With {name} you pay {price} once and that's it.",
+        "A subscription is paid 12 times a year, whether you use the app or not. With {name} you pay once and that's it.",
       pricingPoints: [
         "Download it and create your first document for free",
-        "Unlock it with one payment of {price}",
+        "Unlock it with a single payment",
         "No subscription, no renewals, no hidden fees",
       ],
       faqTitle: "Frequently asked questions",
@@ -312,7 +318,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         {
           question: "Do I have to pay every month?",
           answer:
-            "No. {name} has no subscription. You pay {price} once and you can create as many documents as you need.",
+            "No. {name} has no subscription. You pay once and you can create as many documents as you need.",
         },
         {
           question: "Can I try it before paying?",
@@ -414,7 +420,10 @@ const dictionaries: Record<Locale, Dictionary> = {
       support: "Soporte",
       privacy: "Privacidad",
       oneTimePayment: "pago único",
-      priceNote: "Precio en México.",
+      oneTimeTitle: "Pago único",
+      noSubscription: "sin suscripción",
+      priceIn: "Precio de la App Store en {country}.",
+      priceFallback: "Ve el precio en tu moneda en la App Store.",
     },
     home: {
       heroTitle: "Software sencillo para negocios reales.",
@@ -542,14 +551,14 @@ const dictionaries: Record<Locale, Dictionary> = {
       screenshotsTitle: "Así se ve la app",
       downloadTitle: "Descarga {name}",
       downloadDescription:
-        "Pruébala gratis. Si te sirve, pagas {price} una sola vez.",
+        "Pruébala gratis. Si te sirve, pagas una sola vez.",
       priceDetail: "Tu primer documento es gratis. Después pagas una vez y queda desbloqueada.",
       pricingTitle: "Un precio, una sola vez",
       pricingCompare:
-        "Si pagaras $100 al mes por una app, al año serían $1,200. Con {name} pagas {price} una vez y listo.",
+        "Una suscripción se paga 12 veces al año, uses la app o no. Con {name} pagas una sola vez y listo.",
       pricingPoints: [
         "Descárgala y crea tu primer documento gratis",
-        "Desbloquéala con un solo pago de {price}",
+        "Desbloquéala con un solo pago",
         "Sin suscripción, sin renovaciones y sin cargos escondidos",
       ],
       faqTitle: "Preguntas frecuentes",
@@ -557,7 +566,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         {
           question: "¿Tengo que pagar cada mes?",
           answer:
-            "No. {name} no tiene suscripción. Pagas {price} una sola vez y puedes crear todos los documentos que necesites.",
+            "No. {name} no tiene suscripción. Pagas una sola vez y puedes crear todos los documentos que necesites.",
         },
         {
           question: "¿Puedo probarla antes de pagar?",
