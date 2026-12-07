@@ -377,6 +377,83 @@ const productRecords: ProductRecord[] = [
       },
     },
   },
+  {
+    slug: "banquetepro",
+    name: "Banquete Pro",
+    status: "comingSoon",
+    techStack: ["iOS", "Flutter"],
+    // TODO: when the App Store listing is live, set demoHref, flip status to
+    // "live", and add the app id to scripts/fetch-prices.mjs.
+    demoHref: "",
+    secondaryCtaPath: "/products/banquetepro/soporte",
+    iconPath: "/banquetepro-icon.png",
+    content: {
+      en: {
+        audience: "For catering and event services",
+        tagline: "Quote per guest, track the deposit, keep your event calendar.",
+        shortDescription:
+          "Quotes, estimates, and invoices for catering and event services, with per-guest pricing, deposit tracking, and an event calendar. Works offline; your data stays on your phone. No ads.",
+        overview:
+          "In catering, the guest count changes until the last week and the deposit is what keeps the business going. Banquete Pro recalculates the whole quote when the number of guests changes, keeps the deposit and the balance due in plain sight on screen and in the PDF, and lists your events by date so you know what you have on Saturday and for how many people. Made for catering services, taquizas, banquet halls, and waiters who quote on their own.",
+        problem:
+          "Everything is stored locally on your device. You don't need internet to create or edit documents. Ideal for the venue, the kitchen, or a client visit. No third-party analytics or advertising; we don't share data with third parties.",
+        category: "Mobile app",
+        targetUsers: [
+          "Catering, banquet, and taquiza services",
+          "Banquet halls that sell packages",
+          "Waiters, dessert tables, and drink bars that quote on their own",
+        ],
+        keyFeatures: [
+          "Per-guest lines: change the number of guests and the whole quote recalculates",
+          "Deposit and balance due: record what you received and keep the balance visible, also in the PDF",
+          "Event calendar: events by date, with the total guests for the next 7 days",
+          "Cost per guest: the number your client always asks for",
+          "Subtotal, tax, and total calculated automatically",
+          "Export as PDF or image and work offline on your phone",
+        ],
+        screenshots: [
+          { title: "Quote per guest", caption: "Change the number of guests and the quote recalculates.", imagePath: "/banquetepro/por-invitado.png" },
+          { title: "Deposit and balance", caption: "Record what you received and keep the balance in view, also in the PDF.", imagePath: "/banquetepro/anticipo-saldo.png" },
+          { title: "Event calendar", caption: "What you have on Saturday, and for how many guests.", imagePath: "/banquetepro/agenda.png" },
+          { title: "Event details", caption: "Event type, date, time, venue, and guests on every document.", imagePath: "/banquetepro/datos-evento.png" },
+        ],
+        primaryCtaLabel: "Download on App Store",
+        secondaryCtaLabel: "Support",
+      },
+      es: {
+        audience: "Para banquetes y eventos",
+        tagline: "Cotiza por invitado, cobra el anticipo, lleva tu agenda.",
+        shortDescription:
+          "Cotizaciones, presupuestos y facturas para servicios de banquetes, con precio por invitado, control de anticipo y agenda de eventos. Funciona sin internet; tus datos quedan en tu celular. Sin publicidad.",
+        overview:
+          "En los banquetes el número de invitados cambia hasta la última semana y el anticipo es lo que sostiene el negocio. Banquete Pro recalcula todo el presupuesto cuando cambia el número de invitados, deja el anticipo y el saldo a la vista en pantalla y en el PDF, y ordena tus eventos por fecha para que sepas qué tienes el sábado y para cuántos. Pensada para servicios de banquetes, taquizas, catering, salones y meseros que cotizan por su cuenta.",
+        problem:
+          "Tu información vive en tu dispositivo: puedes crear y editar sin depender de la señal (ideal en el salón, en la cocina o en la visita al cliente). Sin publicidad, sin analítica de terceros y sin compartir datos con terceros.",
+        category: "App móvil",
+        targetUsers: [
+          "Servicios de banquetes, taquizas y catering",
+          "Salones que venden paquete",
+          "Meseros, mesas de postres y barras de bebidas que cotizan por su cuenta",
+        ],
+        keyFeatures: [
+          "Líneas por invitado: cambia el número de personas y todo el presupuesto se recalcula solo",
+          "Anticipo y saldo: registra lo recibido y deja el saldo por pagar a la vista, también en el PDF",
+          "Agenda de eventos: tus eventos por fecha, con la suma de invitados de los próximos 7 días",
+          "Costo por invitado: el número que tu cliente siempre pregunta",
+          "Subtotal, IVA y total calculados al instante: menos errores y menos vueltas con el cliente",
+          "Exporta en PDF o imagen y trabaja sin internet: WhatsApp, impresión o archivo, incluso en el salón",
+        ],
+        screenshots: [
+          { title: "Cotiza por invitado", caption: "Cambia el número de personas y el presupuesto se recalcula solo.", imagePath: "/banquetepro/por-invitado.png" },
+          { title: "Anticipo y saldo", caption: "Registra lo recibido y deja el saldo a la vista, también en el PDF.", imagePath: "/banquetepro/anticipo-saldo.png" },
+          { title: "Agenda de eventos", caption: "Qué tienes el sábado, y para cuántos invitados.", imagePath: "/banquetepro/agenda.png" },
+          { title: "Datos del evento", caption: "Tipo de evento, fecha, hora, lugar e invitados en cada documento.", imagePath: "/banquetepro/datos-evento.png" },
+        ],
+        primaryCtaLabel: "Descargar en App Store",
+        secondaryCtaLabel: "Soporte",
+      },
+    },
+  },
 ];
 
 export function getProducts(locale: Locale): Product[] {

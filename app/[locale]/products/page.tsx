@@ -49,7 +49,7 @@ export default async function ProductsPage({ params }: ProductsPageProps) {
         description={productsPage.description}
       />
       <section className="container-shell py-14 sm:py-20">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((product) => (
             <ProductCard
               key={product.slug}

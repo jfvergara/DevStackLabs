@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ChevronRight, ShieldCheck } from "lucide-react";
+import { Check, ChevronRight, Mail, ShieldCheck } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import { LocalPrice } from "@/components/site/local-price";
 import { PhoneShot } from "@/components/site/phone-shot";
 import { StoreButtons } from "@/components/site/store-buttons";
+import { Button } from "@/components/ui/button";
 import { fill, getDictionary } from "@/data/dictionary";
 import { getAllProductSlugs, getProductBySlug } from "@/data/products";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -88,7 +89,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   const currentLocale = locale as Locale;
   const dictionary = getDictionary(currentLocale);
-  const { productDetail, ui, productsPage } = dictionary;
+  const { productDetail, ui, productsPage, site } = dictionary;
   const product = getProductBySlug(currentLocale, slug);
 
   if (!product) {
@@ -159,19 +160,17 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             <p className="mt-4 text-base leading-7 text-slate-600">
               {product.overview}
             </p>
-            {live ? (
-              <div className="mt-8">
-                <LocalPrice
-                  prices={product.prices}
-                  locale={currentLocale}
-                  labels={ui}
-                  variant="large"
-                />
-                <p className="mt-2 text-sm text-slate-600">
-                  {productDetail.priceDetail}
-                </p>
-              </div>
-            ) : null}
+            <div className="mt-8">
+              <LocalPrice
+                prices={product.prices}
+                locale={currentLocale}
+                labels={ui}
+                variant="large"
+              />
+              <p className="mt-2 text-sm text-slate-600">
+                {productDetail.priceDetail}
+              </p>
+            </div>
             <div className="mt-6">
               <StoreButtons product={product} labels={ui} />
             </div>
@@ -266,7 +265,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
           {productDetail.screenshotsTitle}
         </h2>
-        <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
+        <ul
+          className={`mt-8 grid grid-cols-2 gap-x-5 gap-y-10 ${
+            product.screenshots.length <= 4
+              ? "sm:grid-cols-4 lg:mx-auto lg:max-w-4xl"
+              : "sm:grid-cols-3 lg:grid-cols-6"
+          }`}
+        >
           {product.screenshots
             .filter((shot) => shot.imagePath)
             .map((shot) => (
@@ -287,56 +292,54 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </ul>
       </section>
 
-      {live ? (
-        <section className="border-y border-slate-200 bg-slate-50">
-          <div className="container-shell grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-                {productDetail.pricingTitle}
-              </h2>
-              <p className="mt-4 text-[15px] leading-7 text-slate-600">
-                {fill(productDetail.pricingCompare, values)}
-              </p>
-              <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
-                <p className="text-sm font-medium text-slate-500">{product.name}</p>
-                <LocalPrice
-                  prices={product.prices}
-                  locale={currentLocale}
-                  labels={ui}
-                  variant="large"
-                  className="mt-1"
-                />
-                <ul className="mt-6 space-y-3">
-                  {productDetail.pricingPoints.map((point) => (
-                    <li key={point} className="flex gap-3 text-[15px] text-slate-700">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                      {fill(point, values)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-                {productDetail.faqTitle}
-              </h2>
-              <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
-                {productDetail.faq.map((item) => (
-                  <div key={item.question} className="py-5">
-                    <dt className="font-semibold text-slate-900">
-                      {fill(item.question, values)}
-                    </dt>
-                    <dd className="mt-2 text-[15px] leading-7 text-slate-600">
-                      {fill(item.answer, values)}
-                    </dd>
-                  </div>
+      <section className="border-y border-slate-200 bg-slate-50">
+        <div className="container-shell grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+              {productDetail.pricingTitle}
+            </h2>
+            <p className="mt-4 text-[15px] leading-7 text-slate-600">
+              {fill(productDetail.pricingCompare, values)}
+            </p>
+            <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
+              <p className="text-sm font-medium text-slate-500">{product.name}</p>
+              <LocalPrice
+                prices={product.prices}
+                locale={currentLocale}
+                labels={ui}
+                variant="large"
+                className="mt-1"
+              />
+              <ul className="mt-6 space-y-3">
+                {productDetail.pricingPoints.map((point) => (
+                  <li key={point} className="flex gap-3 text-[15px] text-slate-700">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                    {fill(point, values)}
+                  </li>
                 ))}
-              </dl>
+              </ul>
             </div>
           </div>
+
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+              {productDetail.faqTitle}
+            </h2>
+            <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+              {productDetail.faq.map((item) => (
+                <div key={item.question} className="py-5">
+                  <dt className="font-semibold text-slate-900">
+                    {fill(item.question, values)}
+                  </dt>
+                  <dd className="mt-2 text-[15px] leading-7 text-slate-600">
+                    {fill(item.answer, values)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
         </section>
-      ) : null}
 
       <section className="container-shell py-16 sm:py-20">
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-slate-900 px-6 py-10 sm:px-10 md:flex-row md:items-center">
@@ -352,14 +355,33 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             ) : null}
             <div>
               <h2 className="text-2xl font-semibold tracking-tight text-white">
-                {fill(productDetail.downloadTitle, { name: product.name })}
+                {fill(
+                  live ? productDetail.downloadTitle : productDetail.comingSoonTitle,
+                  values,
+                )}
               </h2>
               <p className="mt-1 text-slate-300">
-                {fill(productDetail.downloadDescription, values)}
+                {live
+                  ? fill(productDetail.downloadDescription, values)
+                  : productDetail.comingSoonDescription}
               </p>
             </div>
           </div>
-          <StoreButtons product={product} labels={ui} inverted />
+          {live ? (
+            <StoreButtons product={product} labels={ui} inverted />
+          ) : (
+            <Button
+              href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(
+                fill(productDetail.notifySubject, values),
+              )}`}
+              variant="inverted"
+              size="lg"
+              className="shrink-0"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              {productDetail.notifyMe}
+            </Button>
+          )}
         </div>
         <p className="mt-6 text-sm text-slate-500">
           {productDetail.helpTitle}{" "}

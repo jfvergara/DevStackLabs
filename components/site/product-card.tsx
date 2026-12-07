@@ -41,22 +41,27 @@ export function ProductCard({
               {product.name}
             </Link>
           </h3>
-          <p className="text-sm text-slate-500">{product.audience}</p>
+          <p className="text-sm text-slate-500">
+            {product.audience}
+            {product.status !== "live" ? (
+              <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
+                {labels.comingSoon}
+              </span>
+            ) : null}
+          </p>
         </div>
       </div>
       <p className="mt-4 flex-1 text-[15px] leading-6 text-slate-600">
         {product.tagline}
       </p>
-      {product.status === "live" ? (
-        <LocalPrice
-          prices={product.prices}
-          locale={locale}
-          labels={labels}
-          className="mt-5 border-t border-slate-100 pt-4"
-        />
-      ) : null}
+      <LocalPrice
+        prices={product.prices}
+        locale={locale}
+        labels={labels}
+        className="mt-5 border-t border-slate-100 pt-4"
+      />
       <p className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-900">
-        {product.status === "live" ? labels.viewDetails : labels.comingSoon}
+        {labels.viewDetails}
         <ArrowRight
           className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
           aria-hidden="true"

@@ -115,7 +115,7 @@ export default async function HomePage({ params }: HomePageProps) {
             {home.productsDescription}
           </p>
         </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((product) => (
             <ProductCard
               key={product.slug}
@@ -147,7 +147,6 @@ export default async function HomePage({ params }: HomePageProps) {
           </div>
           <ul className="divide-y divide-slate-100 rounded-xl bg-white">
             {products
-              .filter((product) => product.status === "live")
               .map((product) => (
                 <li key={product.slug}>
                   <Link
