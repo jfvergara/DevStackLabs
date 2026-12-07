@@ -1,0 +1,51 @@
+import type { Locale } from "@/lib/i18n";
+
+/** Privacy policy text per app. Store listings link to these pages. */
+type PrivacyPolicy = {
+  lastUpdated: string;
+  paragraphs: Record<Locale, string[]>;
+};
+
+export const privacyPolicies: Record<string, PrivacyPolicy> = {
+  obraclaro: {
+    lastUpdated: "2025-03-12",
+    paragraphs: {
+      en: [
+        "ObraClaro does not collect or send personal data to external servers. All information you enter (clients, documents, your business details) is stored only on your device.",
+        "We do not use third-party analytics or advertising. We do not share data with third parties.",
+      ],
+      es: [
+        "ObraClaro no recopila ni envía datos personales a servidores externos. Toda la información que introduces (clientes, documentos, datos de tu negocio) se guarda únicamente en tu dispositivo.",
+        "No utilizamos analytics de terceros ni publicidad. No compartimos datos con terceros.",
+      ],
+    },
+  },
+  tallerpro: {
+    lastUpdated: "2026-08-18",
+    paragraphs: {
+      en: [
+        "Taller Pro does not collect or send personal data to external servers. All information you enter (clients, vehicles, documents, your workshop details) is stored only on your device.",
+        "We do not use third-party analytics or advertising. We do not share data with third parties.",
+      ],
+      es: [
+        "Taller Pro no recopila ni envía datos personales a servidores externos. Toda la información que introduces (clientes, vehículos, documentos, datos del taller) se guarda únicamente en el dispositivo.",
+        "No utilizamos analytics de terceros ni publicidad. No compartimos datos con terceros.",
+      ],
+    },
+  },
+  floreriapro: {
+    lastUpdated: "2026-09-09",
+    paragraphs: {
+      en: [
+        "Florería Pro does not collect or send personal data to external servers. All information you enter (clients, orders, documents, your flower shop details) is stored only on your device.",
+        "We do not use third-party analytics or advertising. We do not share data with third parties.",
+      ],
+      es: [
+        "Florería Pro no recopila ni envía datos personales a servidores externos. Toda la información que introduces (clientes, pedidos, documentos, datos de tu florería) se guarda únicamente en el dispositivo.",
+        "No utilizamos analytics de terceros ni publicidad. No compartimos datos con terceros.",
+      ],
+    },
+  },
+};
+
+export const legalSlugs = Object.keys(privacyPolicies);

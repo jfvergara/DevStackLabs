@@ -1,4 +1,7 @@
+import { contactEmail } from "@/lib/site";
 import { defaultLocale, type Locale } from "@/lib/i18n";
+
+type TitledText = { title: string; description: string };
 
 export type Dictionary = {
   site: {
@@ -6,18 +9,25 @@ export type Dictionary = {
     description: string;
     nav: { href: string; label: string }[];
     contactEmail: string;
-      contactLabel: string;
-    languageLabel: string;
-    languages: Record<Locale, string>;
-      openNavigationLabel: string;
-      closeNavigationLabel: string;
-    consultationCta: string;
+    contactCta: string;
+    skipToContent: string;
+    switchLanguageLabel: string;
+    otherLanguageName: string;
+    openNavigationLabel: string;
+    closeNavigationLabel: string;
+    footerTagline: string;
+    footerProducts: string;
+    footerCompany: string;
+    footerContact: string;
     footerRights: string;
   };
   ui: {
-    viewProduct: string;
-    visitWebsite: string;
-    status: Record<"live" | "beta" | "comingSoon", string>;
+    viewDetails: string;
+    appStore: string;
+    googlePlay: string;
+    comingSoon: string;
+    support: string;
+    privacy: string;
   };
   home: {
     heroTitle: string;
@@ -25,15 +35,23 @@ export type Dictionary = {
     heroPrimaryCta: string;
     heroSecondaryCta: string;
     productsTitle: string;
-    ctaTitle: string;
-    ctaPrimaryLabel: string;
-    ctaSecondaryLabel: string;
+    productsDescription: string;
+    principlesTitle: string;
+    principles: TitledText[];
+    servicesTitle: string;
+    servicesDescription: string;
+    servicesCta: string;
   };
   about: {
     metaTitle: string;
     metaDescription: string;
     title: string;
-    description: string;
+    lead: string;
+    paragraphs: string[];
+    principlesTitle: string;
+    principles: TitledText[];
+    ctaTitle: string;
+    ctaDescription: string;
     ctaLabel: string;
   };
   servicesPage: {
@@ -41,7 +59,11 @@ export type Dictionary = {
     metaDescription: string;
     title: string;
     description: string;
-    catalogTitle: string;
+    services: TitledText[];
+    proofTitle: string;
+    proofDescription: string;
+    ctaTitle: string;
+    ctaDescription: string;
     ctaLabel: string;
   };
   productsPage: {
@@ -49,26 +71,15 @@ export type Dictionary = {
     metaDescription: string;
     title: string;
     description: string;
-    catalogTitle: string;
-    ctaLabel: string;
   };
   productDetail: {
-    snapshotTitle: string;
-    statusLabel: string;
-    targetUsersLabel: string;
-    techStackLabel: string;
-    problemEyebrow: string;
-    problemTitle: string;
-    featuresEyebrow: string;
+    audienceTitle: string;
     featuresTitle: string;
-    screenshotsEyebrow: string;
+    privacyTitle: string;
     screenshotsTitle: string;
-    screenshotsDescription: string;
-    screenshotPlaceholder: string;
-      ctaEyebrow: string;
-      ctaTitle: string;
-    ctaDescription: string;
-    ctaSecondaryLabel: string;
+    downloadTitle: string;
+    downloadDescription: string;
+    helpTitle: string;
     notFoundTitle: string;
   };
   contact: {
@@ -77,6 +88,9 @@ export type Dictionary = {
     title: string;
     description: string;
     emailLabel: string;
+    emailNote: string;
+    supportTitle: string;
+    supportDescription: string;
     form: {
       name: string;
       email: string;
@@ -93,126 +107,188 @@ export type Dictionary = {
       };
     };
   };
-  resources: {
-    metaTitle: string;
-    metaDescription: string;
-    title: string;
-    description: string;
-    ctaLabel: string;
+  legal: {
+    supportTitle: string;
+    supportDescription: string;
+    supportCta: string;
+    privacyTitle: string;
+    updated: string;
+    contactPrompt: string;
+    backTo: string;
   };
   notFound: {
-    eyebrow: string;
     title: string;
     description: string;
     homeLabel: string;
     productsLabel: string;
-  };
-  shared: {
-    services: { title: string; description: string; value: string }[];
   };
 };
 
 const dictionaries: Record<Locale, Dictionary> = {
   en: {
     site: {
-      title: "DevStack Labs | Premium Software Consulting and Product Studio",
+      title: "DevStack Labs | Simple software for real businesses",
       description:
-        "DevStack Labs designs and builds custom software, SaaS products, internal tools, and automation systems for teams that need reliable, scalable digital products.",
+        "DevStack Labs builds apps to quote, estimate, and invoice from your phone, and custom software for companies.",
       nav: [
-        { href: "/", label: "Home" },
-        { href: "/about", label: "About" },
-        { href: "/services", label: "Services" },
         { href: "/products", label: "Products" },
-        { href: "/resources", label: "Resources" },
-        { href: "/contact", label: "Contact" },
+        { href: "/services", label: "Services" },
+        { href: "/about", label: "About" },
       ],
-      contactEmail: "devstacklabshq@gmail.com",
-      contactLabel: "Contact",
-      languageLabel: "Language",
-      languages: {
-        en: "English",
-        es: "Español",
-      },
-      openNavigationLabel: "Open navigation menu",
-      closeNavigationLabel: "Close navigation menu",
-      consultationCta: "Contact",
+      contactEmail,
+      contactCta: "Contact",
+      skipToContent: "Skip to content",
+      switchLanguageLabel: "Ver en español",
+      otherLanguageName: "Español",
+      openNavigationLabel: "Open menu",
+      closeNavigationLabel: "Close menu",
+      footerTagline:
+        "Simple software for contractors, workshops, and small businesses.",
+      footerProducts: "Products",
+      footerCompany: "Company",
+      footerContact: "Contact",
       footerRights: "All rights reserved.",
     },
     ui: {
-      viewProduct: "View product",
-      visitWebsite: "Visit website",
-      status: {
-        live: "Live",
-        beta: "Beta",
-        comingSoon: "Coming Soon",
-      },
+      viewDetails: "View details",
+      appStore: "Download on the App Store",
+      googlePlay: "Get it on Google Play",
+      comingSoon: "Coming soon",
+      support: "Support",
+      privacy: "Privacy",
     },
     home: {
-      heroTitle: "DevStack Labs builds software that moves businesses forward.",
+      heroTitle: "Simple software for real businesses.",
       heroDescription:
-        "Custom software, SaaS products, internal tools, and automation for teams that need reliable, scalable technology.",
-      heroPrimaryCta: "Contact",
-      heroSecondaryCta: "Products",
-      productsTitle: "Products",
-      ctaTitle: "Ready to start?",
-      ctaPrimaryLabel: "Contact",
-      ctaSecondaryLabel: "About",
+        "We build apps to quote, estimate, and invoice from your phone, made for contractors, auto shops, and flower shops. We also build custom software for companies.",
+      heroPrimaryCta: "See our apps",
+      heroSecondaryCta: "Talk about your project",
+      productsTitle: "Our apps",
+      productsDescription:
+        "Each app is built for one trade, with the words and details that trade uses every day.",
+      principlesTitle: "How we build them",
+      principles: [
+        {
+          title: "Works offline",
+          description:
+            "Quote on the job site, in the shop, or on a delivery, even without signal.",
+        },
+        {
+          title: "Your data stays on your phone",
+          description:
+            "No accounts to create and nothing sent to outside servers.",
+        },
+        {
+          title: "No ads",
+          description:
+            "No advertising and no third-party analytics. The app is for working.",
+        },
+      ],
+      servicesTitle: "Need custom software?",
+      servicesDescription:
+        "We build mobile apps, web systems, and automations for companies, with the same care we put into our own products.",
+      servicesCta: "See services",
     },
     about: {
       metaTitle: "About",
       metaDescription:
-        "DevStack Labs: software consulting and product delivery for ambitious teams.",
-      title: "About",
-      description:
-        "We help businesses turn complex requirements into clear, dependable software. Product thinking, technical depth, and pragmatic delivery.",
-      ctaLabel: "Contact",
+        "DevStack Labs is a software studio that builds its own apps for the trades and custom software for companies.",
+      title: "About DevStack Labs",
+      lead: "We are a software studio. We design, build, and publish our own apps, and we build custom software for other companies.",
+      paragraphs: [
+        "We started with the trades: contractors, auto shops, and flower shops that still quote on paper or in spreadsheets. For them we built ObraClaro, Taller Pro, and Florería Pro, apps that turn a quote into a clear, professional document in minutes.",
+        "Publishing our own products keeps us honest. We know what it takes to ship an app, get it through store review, and support the people who use it every day. We bring that same experience to client projects.",
+      ],
+      principlesTitle: "What guides our work",
+      principles: [
+        {
+          title: "Simple first",
+          description:
+            "Every screen does one job. If something can be removed, we remove it.",
+        },
+        {
+          title: "Made for where the work happens",
+          description:
+            "On the job site, at the counter, or in the shop, with or without signal.",
+        },
+        {
+          title: "Your data is yours",
+          description:
+            "We collect only what is needed and we never sell or share it.",
+        },
+      ],
+      ctaTitle: "Let's talk",
+      ctaDescription:
+        "Tell us what you need and we will reply with concrete next steps.",
+      ctaLabel: "Contact us",
     },
     servicesPage: {
       metaTitle: "Services",
       metaDescription:
-        "DevStack Labs services: custom software, SaaS, internal tools, automation.",
+        "Custom mobile apps, web systems, integrations, and process automation by DevStack Labs.",
       title: "Services",
-      description: "We help you plan, build, and deliver software that creates real business value.",
-      catalogTitle: "What we do",
-      ctaLabel: "Contact",
+      description:
+        "We build software for companies that need something made for how they actually work.",
+      services: [
+        {
+          title: "Mobile apps",
+          description:
+            "iOS and Android apps that work in the field, with or without signal. It is what we do for our own products.",
+        },
+        {
+          title: "Web apps and SaaS",
+          description:
+            "Browser-based systems for your team or your customers: portals, dashboards, and subscription products.",
+        },
+        {
+          title: "Backend, APIs, and integrations",
+          description:
+            "We connect the tools you already use and keep your data in sync and secure.",
+        },
+        {
+          title: "Process automation",
+          description:
+            "We take away repetitive work: spreadsheets, approvals, and reports that are still done by hand.",
+        },
+      ],
+      proofTitle: "We build our own products too",
+      proofDescription:
+        "ObraClaro, Taller Pro, and Florería Pro are live on the App Store. They show how we work: simple, reliable, and built for daily use.",
+      ctaTitle: "Have a project in mind?",
+      ctaDescription:
+        "Tell us what you need to solve. We reply with a clear proposal and a realistic timeline.",
+      ctaLabel: "Contact us",
     },
     productsPage: {
       metaTitle: "Products",
       metaDescription:
         "Mobile apps by DevStack Labs: quotes, estimates, and invoices for trades and small businesses.",
       title: "Products",
-      description: "Software we build and publish.",
-      catalogTitle: "Our products",
-      ctaLabel: "Contact",
+      description:
+        "Apps to quote, estimate, and invoice from your phone. Each one is made for a specific trade.",
     },
     productDetail: {
-      snapshotTitle: "Product Snapshot",
-      statusLabel: "Status",
-      targetUsersLabel: "Target users",
-      techStackLabel: "Tech stack",
-      problemEyebrow: "Problem",
-      problemTitle: "What this product solves",
-      featuresEyebrow: "Key Features",
-      featuresTitle: "Capabilities designed for real operational use.",
-      screenshotsEyebrow: "Screenshots",
-      screenshotsTitle: "Screenshots from the live product.",
-      screenshotsDescription:
-        "Representative screens from the real interface: the flows you use day to day.",
-      screenshotPlaceholder: "Screenshot unavailable",
-      ctaEyebrow: "Interested In This Product",
-      ctaTitle: "Explore how this product can support your team.",
-      ctaDescription:
-        "Use this page as a reusable template for future product launches, lead capture, and deeper product storytelling across the DevStack Labs portfolio.",
-      ctaSecondaryLabel: "Contact DevStack Labs",
-      notFoundTitle: "Product Not Found",
+      audienceTitle: "Who it is for",
+      featuresTitle: "What you can do",
+      privacyTitle: "Your information stays with you",
+      screenshotsTitle: "Inside the app",
+      downloadTitle: "Download {name}",
+      downloadDescription: "Works offline, with no ads and no accounts.",
+      helpTitle: "Questions about the app?",
+      notFoundTitle: "Product not found",
     },
     contact: {
       metaTitle: "Contact",
       metaDescription:
-        "Contact DevStack Labs to discuss custom software, SaaS products, internal tools, or automation solutions.",
+        "Contact DevStack Labs about a software project or for help with one of our apps.",
       title: "Contact",
-      description: "Send a message or email us directly.",
+      description:
+        "Tell us about your project or your question and we will get back to you.",
       emailLabel: "Email",
+      emailNote: "You can also write to us directly.",
+      supportTitle: "Using one of our apps?",
+      supportDescription:
+        "Include the app name and, if you can, a screenshot of the problem.",
       form: {
         name: "Name",
         email: "Email",
@@ -222,194 +298,198 @@ const dictionaries: Record<Locale, Dictionary> = {
           email: "you@company.com",
           message: "How can we help?",
         },
-        submit: "Send",
-        success: "Your email client will open. Send the message to reach us.",
+        submit: "Send message",
+        success: "Your email app will open. Send the message to reach us.",
         mailSubject: "Contact from DevStack Labs website",
         errors: {
           name: "Please enter your name.",
           emailRequired: "Please enter your email.",
-          emailInvalid: "Please enter a valid email address.",
-          messageRequired: "Please enter a message.",
+          emailInvalid: "Please enter a valid email.",
+          messageRequired: "Please write a message.",
         },
       },
     },
-    resources: {
-      metaTitle: "Resources",
-      metaDescription:
-        "Resources and insights from DevStack Labs.",
-      title: "Resources",
-      description: "Insights, case studies, and product notes. More content coming soon.",
-      ctaLabel: "Contact",
+    legal: {
+      supportTitle: "{name} support",
+      supportDescription:
+        "For questions or issues with {name}, email us and we'll get back to you as soon as possible.",
+      supportCta: "Email support",
+      privacyTitle: "{name} privacy policy",
+      updated: "Last updated:",
+      contactPrompt: "If you have questions, contact us at:",
+      backTo: "Back to {name}",
     },
     notFound: {
-      eyebrow: "404",
-      title: "The page you are looking for does not exist.",
-      description:
-        "The link may be outdated or the page may have moved as the DevStack Labs site grows. Use the navigation below to continue exploring.",
-      homeLabel: "Back to home",
-      productsLabel: "View products",
-    },
-    shared: {
-      services: [
-        {
-          title: "Custom Software Development",
-          description:
-            "Build secure, maintainable systems tailored to your workflows, data, and business model.",
-          value:
-            "Replace spreadsheet-driven operations and disconnected tools with software that fits the way your team actually works.",
-        },
-        {
-          title: "SaaS Product Development",
-          description:
-            "Launch subscription software with product strategy, full-stack engineering, and growth-ready foundations.",
-          value:
-            "Validate faster, reduce technical risk, and create a platform that can scale with customer demand.",
-        },
-        {
-          title: "Web App Development",
-          description:
-            "Deliver modern browser-based applications with strong UX, performance, and integration flexibility.",
-          value:
-            "Give customers and internal teams a reliable digital experience that is easy to adopt and simple to extend.",
-        },
-        {
-          title: "Mobile App Development",
-          description:
-            "Create mobile experiences for field teams, customers, and operational workflows that must work on the go.",
-          value:
-            "Improve responsiveness, capture data at the source, and support real-world usage beyond the office.",
-        },
-        {
-          title: "API and Backend Development",
-          description:
-            "Engineer resilient application backends, integrations, and service layers that keep critical data in sync.",
-          value:
-            "Enable automation, simplify integrations, and create a solid platform for future product features.",
-        },
-        {
-          title: "Software Architecture",
-          description:
-            "Design technical foundations, system boundaries, and delivery approaches that reduce complexity over time.",
-          value:
-            "Make better technical decisions early and avoid costly rebuilds as your product and team grow.",
-        },
-        {
-          title: "Automation and Workflow Solutions",
-          description:
-            "Automate repetitive processes, approvals, and data movement across the tools your business already uses.",
-          value:
-            "Free up valuable team capacity, reduce manual errors, and speed up business-critical operations.",
-        },
-        {
-          title: "Product Design and MVP Development",
-          description:
-            "Move from idea to launch with focused discovery, practical product design, and lean implementation.",
-          value:
-            "Reach a usable first release sooner while keeping the roadmap grounded in customer and business priorities.",
-        },
-      ],
+      title: "We couldn't find this page.",
+      description: "The link may be outdated or the page may have moved.",
+      homeLabel: "Go to home",
+      productsLabel: "See products",
     },
   },
   es: {
     site: {
-      title: "DevStack Labs | Consultora premium de software y estudio de productos",
+      title: "DevStack Labs | Software sencillo para negocios reales",
       description:
-        "DevStack Labs diseña y construye software a medida, productos SaaS, herramientas internas y sistemas de automatización para equipos que necesitan productos digitales confiables y escalables.",
+        "DevStack Labs hace apps para cotizar, presupuestar y facturar desde el celular, y software a la medida para empresas.",
       nav: [
-        { href: "/", label: "Inicio" },
-        { href: "/about", label: "Nosotros" },
-        { href: "/services", label: "Servicios" },
         { href: "/products", label: "Productos" },
-        { href: "/resources", label: "Recursos" },
-        { href: "/contact", label: "Contacto" },
+        { href: "/services", label: "Servicios" },
+        { href: "/about", label: "Nosotros" },
       ],
-      contactEmail: "devstacklabshq@gmail.com",
-      contactLabel: "Contacto",
-      languageLabel: "Idioma",
-      languages: {
-        en: "English",
-        es: "Español",
-      },
-      openNavigationLabel: "Abrir menú de navegación",
-      closeNavigationLabel: "Cerrar menú de navegación",
-      consultationCta: "Contacto",
+      contactEmail,
+      contactCta: "Contacto",
+      skipToContent: "Saltar al contenido",
+      switchLanguageLabel: "View in English",
+      otherLanguageName: "English",
+      openNavigationLabel: "Abrir menú",
+      closeNavigationLabel: "Cerrar menú",
+      footerTagline:
+        "Software sencillo para contratistas, talleres y pequeños negocios.",
+      footerProducts: "Productos",
+      footerCompany: "Empresa",
+      footerContact: "Contacto",
       footerRights: "Todos los derechos reservados.",
     },
     ui: {
-      viewProduct: "Ver producto",
-      visitWebsite: "Visitar sitio",
-      status: {
-        live: "Activo",
-        beta: "Beta",
-        comingSoon: "Próximamente",
-      },
+      viewDetails: "Ver detalles",
+      appStore: "Descargar en App Store",
+      googlePlay: "Disponible en Google Play",
+      comingSoon: "Próximamente",
+      support: "Soporte",
+      privacy: "Privacidad",
     },
     home: {
-      heroTitle: "DevStack Labs crea software que impulsa a las empresas.",
+      heroTitle: "Software sencillo para negocios reales.",
       heroDescription:
-        "Software a medida, productos SaaS, herramientas internas y automatización para equipos que necesitan tecnología confiable y escalable.",
-      heroPrimaryCta: "Contacto",
-      heroSecondaryCta: "Productos",
-      productsTitle: "Productos",
-      ctaTitle: "¿Listo para empezar?",
-      ctaPrimaryLabel: "Contacto",
-      ctaSecondaryLabel: "Nosotros",
+        "Hacemos apps para cotizar, presupuestar y facturar desde el celular, pensadas para contratistas, talleres y florerías. También desarrollamos software a la medida para empresas.",
+      heroPrimaryCta: "Ver nuestras apps",
+      heroSecondaryCta: "Hablemos de tu proyecto",
+      productsTitle: "Nuestras apps",
+      productsDescription:
+        "Cada app está hecha para un oficio, con las palabras y los datos que ese oficio usa todos los días.",
+      principlesTitle: "Cómo las hacemos",
+      principles: [
+        {
+          title: "Funcionan sin internet",
+          description:
+            "Cotiza en la obra, en el taller o en una entrega, aunque no haya señal.",
+        },
+        {
+          title: "Tus datos se quedan en tu celular",
+          description:
+            "Sin cuentas que crear y sin enviar tu información a servidores externos.",
+        },
+        {
+          title: "Sin publicidad",
+          description:
+            "Sin anuncios ni analítica de terceros. La app es para trabajar.",
+        },
+      ],
+      servicesTitle: "¿Necesitas software a la medida?",
+      servicesDescription:
+        "Desarrollamos apps móviles, sistemas web y automatizaciones para empresas, con el mismo cuidado que ponemos en nuestros productos.",
+      servicesCta: "Ver servicios",
     },
     about: {
       metaTitle: "Nosotros",
       metaDescription:
-        "DevStack Labs: consultoría de software y entrega de productos.",
-      title: "Nosotros",
-      description:
-        "Ayudamos a convertir requisitos complejos en software claro y confiable. Pensamiento de producto, profundidad técnica y entrega pragmática.",
-      ctaLabel: "Contacto",
+        "DevStack Labs es un estudio de software que hace sus propias apps para oficios y software a la medida para empresas.",
+      title: "Sobre DevStack Labs",
+      lead: "Somos un estudio de software. Diseñamos, construimos y publicamos nuestras propias apps, y desarrollamos software a la medida para otras empresas.",
+      paragraphs: [
+        "Empezamos por los oficios: contratistas, talleres y florerías que todavía cotizan en papel o en hojas de cálculo. Para ellos hicimos ObraClaro, Taller Pro y Florería Pro, apps que convierten una cotización en un documento claro y profesional en minutos.",
+        "Publicar nuestros propios productos nos obliga a hacer las cosas bien. Sabemos lo que cuesta lanzar una app, pasar la revisión de las tiendas y dar soporte a quien la usa todos los días. Esa misma experiencia la llevamos a los proyectos de nuestros clientes.",
+      ],
+      principlesTitle: "Lo que guía nuestro trabajo",
+      principles: [
+        {
+          title: "Primero, lo simple",
+          description:
+            "Cada pantalla hace una sola cosa. Si algo se puede quitar, lo quitamos.",
+        },
+        {
+          title: "Hecho para donde está el trabajo",
+          description:
+            "En la obra, en el mostrador o en el taller, con o sin señal.",
+        },
+        {
+          title: "Tus datos son tuyos",
+          description:
+            "Pedimos solo lo necesario y nunca lo vendemos ni lo compartimos.",
+        },
+      ],
+      ctaTitle: "Hablemos",
+      ctaDescription:
+        "Cuéntanos qué necesitas y te respondemos con pasos concretos.",
+      ctaLabel: "Escríbenos",
     },
     servicesPage: {
       metaTitle: "Servicios",
       metaDescription:
-        "Servicios de DevStack Labs: software a medida, SaaS, herramientas internas, automatización.",
+        "Apps móviles, sistemas web, integraciones y automatización de procesos a la medida, por DevStack Labs.",
       title: "Servicios",
-      description: "Te ayudamos a planificar, construir y entregar software que genera valor real.",
-      catalogTitle: "Qué hacemos",
-      ctaLabel: "Contacto",
+      description:
+        "Desarrollamos software para empresas que necesitan algo hecho a la medida de cómo trabajan.",
+      services: [
+        {
+          title: "Apps móviles",
+          description:
+            "Apps para iOS y Android que funcionan en campo, con o sin señal. Es lo que hacemos con nuestros propios productos.",
+        },
+        {
+          title: "Aplicaciones web y SaaS",
+          description:
+            "Sistemas en el navegador para tu equipo o tus clientes: portales, paneles y productos por suscripción.",
+        },
+        {
+          title: "Backend, APIs e integraciones",
+          description:
+            "Conectamos las herramientas que ya usas y mantenemos tus datos sincronizados y seguros.",
+        },
+        {
+          title: "Automatización de procesos",
+          description:
+            "Quitamos el trabajo repetitivo: hojas de cálculo, aprobaciones y reportes que hoy se hacen a mano.",
+        },
+      ],
+      proofTitle: "También hacemos nuestros propios productos",
+      proofDescription:
+        "ObraClaro, Taller Pro y Florería Pro ya están en la App Store. Muestran cómo trabajamos: simple, confiable y hecho para usarse todos los días.",
+      ctaTitle: "¿Tienes un proyecto en mente?",
+      ctaDescription:
+        "Cuéntanos qué necesitas resolver. Te respondemos con una propuesta clara y tiempos realistas.",
+      ctaLabel: "Escríbenos",
     },
     productsPage: {
       metaTitle: "Productos",
       metaDescription:
         "Apps móviles de DevStack Labs: cotizaciones, presupuestos y facturas para oficios y pequeños negocios.",
       title: "Productos",
-      description: "Software que construimos y publicamos.",
-      catalogTitle: "Nuestros productos",
-      ctaLabel: "Contacto",
+      description:
+        "Apps para cotizar, presupuestar y facturar desde el celular. Cada una está hecha para un oficio.",
     },
     productDetail: {
-      snapshotTitle: "Resumen del producto",
-      statusLabel: "Estado",
-      targetUsersLabel: "Usuarios objetivo",
-      techStackLabel: "Stack tecnológico",
-      problemEyebrow: "Problema",
-      problemTitle: "Qué resuelve este producto",
-      featuresEyebrow: "Funciones clave",
-      featuresTitle: "Capacidades diseñadas para uso operativo real.",
-      screenshotsEyebrow: "Capturas",
-      screenshotsTitle: "Capturas de la app en uso.",
-      screenshotsDescription:
-        "Pantallas representativas de la interfaz real y los flujos principales del producto.",
-      screenshotPlaceholder: "Captura no disponible",
-      ctaEyebrow: "Interesado en este producto",
-      ctaTitle: "Explora cómo este producto puede apoyar a tu equipo.",
-      ctaDescription:
-        "Usa esta página como una plantilla reutilizable para futuros lanzamientos de producto, captura de leads y storytelling más profundo a través del portafolio de DevStack Labs.",
-      ctaSecondaryLabel: "Contactar a DevStack Labs",
+      audienceTitle: "Para quién es",
+      featuresTitle: "Qué puedes hacer",
+      privacyTitle: "Tu información se queda contigo",
+      screenshotsTitle: "Así se ve la app",
+      downloadTitle: "Descarga {name}",
+      downloadDescription: "Funciona sin internet, sin publicidad y sin cuentas.",
+      helpTitle: "¿Dudas sobre la app?",
       notFoundTitle: "Producto no encontrado",
     },
     contact: {
       metaTitle: "Contacto",
       metaDescription:
-        "Contacta a DevStack Labs para conversar sobre software a medida, productos SaaS, herramientas internas o soluciones de automatización.",
+        "Contacta a DevStack Labs para un proyecto de software o para ayuda con una de nuestras apps.",
       title: "Contacto",
-      description: "Envía un mensaje o escríbenos por correo.",
+      description:
+        "Cuéntanos sobre tu proyecto o tu duda y te responderemos.",
       emailLabel: "Correo",
+      emailNote: "También puedes escribirnos directamente.",
+      supportTitle: "¿Usas una de nuestras apps?",
+      supportDescription:
+        "Incluye el nombre de la app y, si puedes, una captura de pantalla del problema.",
       form: {
         name: "Nombre",
         email: "Correo",
@@ -419,96 +499,43 @@ const dictionaries: Record<Locale, Dictionary> = {
           email: "tu@empresa.com",
           message: "¿En qué podemos ayudarte?",
         },
-        submit: "Enviar",
-        success: "Se abrirá tu correo. Envía el mensaje para contactarnos.",
-        mailSubject: "Contacto - DevStack Labs",
+        submit: "Enviar mensaje",
+        success:
+          "Se abrirá tu app de correo. Envía el mensaje para contactarnos.",
+        mailSubject: "Contacto desde el sitio de DevStack Labs",
         errors: {
-          name: "Por favor, ingresa tu nombre.",
-          emailRequired: "Por favor, ingresa tu correo.",
-          emailInvalid: "Por favor, ingresa un correo válido.",
-          messageRequired: "Por favor, escribe un mensaje.",
+          name: "Escribe tu nombre.",
+          emailRequired: "Escribe tu correo.",
+          emailInvalid: "Escribe un correo válido.",
+          messageRequired: "Escribe un mensaje.",
         },
       },
     },
-    resources: {
-      metaTitle: "Recursos",
-      metaDescription:
-        "Recursos e insights de DevStack Labs.",
-      title: "Recursos",
-      description: "Insights, casos de estudio y notas de producto. Más contenido próximamente.",
-      ctaLabel: "Contacto",
+    legal: {
+      supportTitle: "Soporte de {name}",
+      supportDescription:
+        "Para dudas o problemas con {name}, escríbenos y te responderemos lo antes posible.",
+      supportCta: "Escribir a soporte",
+      privacyTitle: "Política de privacidad de {name}",
+      updated: "Última actualización:",
+      contactPrompt: "Si tienes dudas, escríbenos a:",
+      backTo: "Volver a {name}",
     },
     notFound: {
-      eyebrow: "404",
-      title: "La página que buscas no existe.",
+      title: "No encontramos esta página.",
       description:
-        "El enlace puede estar desactualizado o la página puede haberse movido mientras crece el sitio de DevStack Labs. Usa la navegación de abajo para seguir explorando.",
-      homeLabel: "Volver al inicio",
+        "El enlace puede estar desactualizado o la página pudo haberse movido.",
+      homeLabel: "Ir al inicio",
       productsLabel: "Ver productos",
-    },
-    shared: {
-      services: [
-        {
-          title: "Desarrollo de software a medida",
-          description:
-            "Construye sistemas seguros y mantenibles adaptados a tus flujos, tus datos y tu modelo de negocio.",
-          value:
-            "Reemplaza operaciones guiadas por hojas de cálculo y herramientas desconectadas con software que se ajusta a la forma real en que trabaja tu equipo.",
-        },
-        {
-          title: "Desarrollo de productos SaaS",
-          description:
-            "Lanza software por suscripción con estrategia de producto, ingeniería full-stack y bases preparadas para crecer.",
-          value:
-            "Valida más rápido, reduce el riesgo técnico y crea una plataforma que pueda escalar con la demanda de clientes.",
-        },
-        {
-          title: "Desarrollo de aplicaciones web",
-          description:
-            "Entrega aplicaciones modernas basadas en navegador con una UX sólida, buen rendimiento y flexibilidad de integración.",
-          value:
-            "Brinda a clientes y equipos internos una experiencia digital confiable, fácil de adoptar y simple de extender.",
-        },
-        {
-          title: "Desarrollo de aplicaciones móviles",
-          description:
-            "Crea experiencias móviles para equipos de campo, clientes y flujos operativos que deben funcionar fuera de la oficina.",
-          value:
-            "Mejora la capacidad de respuesta, captura datos en el origen y soporta uso real en terreno.",
-        },
-        {
-          title: "Desarrollo de APIs y backend",
-          description:
-            "Ingeniería de backends resilientes, integraciones y capas de servicio que mantienen sincronizados los datos críticos.",
-          value:
-            "Habilita automatización, simplifica integraciones y crea una base sólida para futuras funcionalidades de producto.",
-        },
-        {
-          title: "Arquitectura de software",
-          description:
-            "Diseña bases técnicas, límites de sistema y enfoques de entrega que reducen complejidad con el tiempo.",
-          value:
-            "Toma mejores decisiones técnicas desde el inicio y evita reconstrucciones costosas conforme crecen tu producto y tu equipo.",
-        },
-        {
-          title: "Automatización y soluciones de workflow",
-          description:
-            "Automatiza procesos repetitivos, aprobaciones y movimiento de datos entre las herramientas que tu negocio ya usa.",
-          value:
-            "Libera capacidad valiosa del equipo, reduce errores manuales y acelera operaciones críticas del negocio.",
-        },
-        {
-          title: "Diseño de producto y desarrollo de MVP",
-          description:
-            "Pasa de idea a lanzamiento con discovery enfocado, diseño de producto práctico e implementación lean.",
-          value:
-            "Llega antes a una primera versión utilizable manteniendo el roadmap anclado en prioridades de cliente y negocio.",
-        },
-      ],
     },
   },
 };
 
 export function getDictionary(locale: Locale = defaultLocale) {
   return dictionaries[locale] ?? dictionaries[defaultLocale];
+}
+
+/** Replaces {name}-style placeholders in dictionary strings. */
+export function fill(template: string, values: Record<string, string>) {
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
 }

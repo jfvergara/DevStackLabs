@@ -7,7 +7,9 @@ import { useEffect, useState } from "react";
 import type { Dictionary } from "@/data/dictionary";
 import { getLocalizedHref, type Locale } from "@/lib/i18n";
 
+import { buttonClasses } from "../ui/button";
 import { LanguageSwitcher } from "./language-switcher";
+import { NavLinks } from "./nav-links";
 
 type MobileNavProps = {
   locale: Locale;
@@ -16,12 +18,18 @@ type MobileNavProps = {
 
 export function MobileNav({ locale, dictionary }: MobileNavProps) {
   const [open, setOpen] = useState(false);
+  const { site } = dictionary;
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -31,13 +39,9 @@ export function MobileNav({ locale, dictionary }: MobileNavProps) {
         type="button"
         aria-expanded={open}
         aria-controls="mobile-navigation"
-        aria-label={
-          open
-            ? dictionary.site.closeNavigationLabel
-            : dictionary.site.openNavigationLabel
-        }
+        aria-label={open ? site.closeNavigationLabel : site.openNavigationLabel}
         onClick={() => setOpen((current) => !current)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-100 transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+        className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-900"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
@@ -45,33 +49,30 @@ export function MobileNav({ locale, dictionary }: MobileNavProps) {
       {open ? (
         <div
           id="mobile-navigation"
-          className="absolute inset-x-4 top-20 z-50 rounded-3xl border border-white/10 bg-slate-950/95 p-6 shadow-2xl backdrop-blur"
+          className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto border-t border-slate-200 bg-white"
         >
-          <div className="mb-5">
-            <LanguageSwitcher
+          <nav className="container-shell flex flex-col py-4">
+            <NavLinks
               locale={locale}
-              label={dictionary.site.languageLabel}
-              languages={dictionary.site.languages}
+              items={[{ href: "/", label: locale === "es" ? "Inicio" : "Home" }, ...site.nav]}
+              className="flex flex-col"
+              linkClassName="border-b border-slate-100 py-4 text-lg font-medium text-slate-700"
+              activeClassName="text-slate-900"
+              onNavigate={() => setOpen(false)}
             />
-          </div>
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
-            {dictionary.site.nav.map((item) => (
-              <Link
-                key={item.href}
-                href={getLocalizedHref(locale, item.href)}
-                onClick={() => setOpen(false)}
-                className="rounded-2xl px-4 py-3 text-base font-medium text-slate-100 transition hover:bg-white/8"
-              >
-                {item.label}
-              </Link>
-            ))}
             <Link
               href={getLocalizedHref(locale, "/contact")}
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-cyan-400 px-5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300"
+              className={buttonClasses("primary", "lg", "mt-6 w-full")}
             >
-              {dictionary.site.consultationCta}
+              {site.contactCta}
             </Link>
+            <LanguageSwitcher
+              locale={locale}
+              label={site.switchLanguageLabel}
+              otherLanguageName={site.otherLanguageName}
+              className="mt-4 self-center"
+            />
           </nav>
         </div>
       ) : null}

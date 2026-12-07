@@ -1,46 +1,25 @@
 import type { MetadataRoute } from "next";
 
+import { legalSlugs } from "@/data/legal";
 import { getAllProductSlugs } from "@/data/products";
 import { locales } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/about", "/services", "/products", "/resources", "/contact"];
-  const baseUrl = "https://www.devstacklabs.com";
+  const routes = ["", "/products", "/services", "/about", "/contact"];
+  const productRoutes = getAllProductSlugs().map((slug) => `/products/${slug}`);
+  const legalRoutes = legalSlugs.flatMap((slug) => [
+    `/products/${slug}/soporte`,
+    `/products/${slug}/privacidad`,
+  ]);
 
-  const staticEntries = locales.flatMap((locale) =>
-    routes.map((route) => ({
-      url: `${baseUrl}/${locale}${route}`,
-      lastModified: new Date(),
-      changeFrequency: (route === "" ? "weekly" : "monthly") as
-        | "weekly"
-        | "monthly",
-      priority: route === "" ? 1 : 0.8,
-    })),
-  );
-
-  const productEntries = locales.flatMap((locale) =>
-    getAllProductSlugs().map((slug) => ({
-      url: `${baseUrl}/${locale}/products/${slug}`,
-      lastModified: new Date(),
+  return locales.flatMap((locale) =>
+    [...routes, ...productRoutes, ...legalRoutes].map((route) => ({
+      url: `${siteUrl}/${locale}${route}`,
       changeFrequency: "monthly" as const,
-      priority: 0.7,
+      priority: route === "" ? 1 : route.split("/").length > 3 ? 0.4 : 0.8,
     })),
   );
-
-  const appLegalSlugs = ["obraclaro", "tallerpro", "floreriapro"] as const;
-  const legalSubpages = ["privacidad", "soporte"] as const;
-  const legalEntries = locales.flatMap((locale) =>
-    appLegalSlugs.flatMap((slug) =>
-      legalSubpages.map((sub) => ({
-        url: `${baseUrl}/${locale}/products/${slug}/${sub}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: 0.5,
-      })),
-    ),
-  );
-
-  return [...staticEntries, ...productEntries, ...legalEntries];
 }

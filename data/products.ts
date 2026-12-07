@@ -3,6 +3,8 @@ import { getLocalizedHref, type Locale } from "@/lib/i18n";
 export type ProductStatus = "live" | "beta" | "comingSoon";
 
 type ProductLocaleContent = {
+  /** Short label of who the app is for, shown under the name. */
+  audience: string;
   tagline: string;
   shortDescription: string;
   overview: string;
@@ -56,9 +58,10 @@ const productRecords: ProductRecord[] = [
     iconPath: "/obraclaro-icon.png",
     content: {
       en: {
+        audience: "For contractors and service businesses",
         tagline: "Clear quotes, estimates, and invoices for your business.",
         shortDescription:
-          "App for creating quotes, estimates, and invoices clearly and professionally. For contractors and small businesses. Download on App Store.",
+          "App for creating quotes, estimates, and invoices clearly and professionally. For contractors and small businesses. Works offline; your data stays on your phone. No ads.",
         overview:
           "ObraClaro is an app to create quotes, estimates, and invoices clearly and professionally. Built for contractors, small businesses, and service providers who need professional documents in minutes, without hassle.",
         problem:
@@ -89,6 +92,7 @@ const productRecords: ProductRecord[] = [
         secondaryCtaLabel: "Support",
       },
       es: {
+        audience: "Para contratistas y negocios de servicio",
         tagline:
           "Cotiza y factura con documentos que cierran el trato, desde el celular y en minutos.",
         shortDescription:
@@ -154,12 +158,14 @@ const productRecords: ProductRecord[] = [
     name: "Taller Pro",
     status: "live",
     techStack: ["iOS", "Android", "React Native"],
-    demoHref: "https://apps.apple.com/app/tallerpro/id6802937129",
-    playStoreHref: "https://play.google.com/store/apps/details?id=com.tallerpro.app",
+    demoHref: "https://apps.apple.com/mx/app/taller-pro/id6776840314",
+    // TODO: add once the Play Store listing is public (com.tallerpro.app returns 404 as of 2026-12-07):
+    // playStoreHref: "https://play.google.com/store/apps/details?id=com.tallerpro.app",
     secondaryCtaPath: "/products/tallerpro/soporte",
     iconPath: "/tallerpro-icon.png",
     content: {
       en: {
+        audience: "For auto workshops",
         tagline: "Quotes, repair estimates, and invoices for your workshop, with vehicle details.",
         shortDescription:
           "Quote, estimate, and invoice workshop jobs with vehicle details. Works offline; your data stays on your phone. No ads.",
@@ -194,6 +200,7 @@ const productRecords: ProductRecord[] = [
         secondaryCtaLabel: "Support",
       },
       es: {
+        audience: "Para talleres mecánicos",
         tagline:
           "Cotiza, presupuesta y factura el servicio de tu taller, con datos del vehículo.",
         shortDescription:
@@ -268,6 +275,7 @@ const productRecords: ProductRecord[] = [
     iconPath: "/floreriapro-icon.png",
     content: {
       en: {
+        audience: "For flower shops",
         tagline: "Quotes, event estimates, and invoices for your flower shop, with order details.",
         shortDescription:
           "Quote, estimate, and invoice floral work with order details. Works offline; your data stays on your phone. No ads.",
@@ -301,6 +309,7 @@ const productRecords: ProductRecord[] = [
         secondaryCtaLabel: "Support",
       },
       es: {
+        audience: "Para florerías",
         tagline:
           "Cotiza, presupuesta y factura los arreglos de tu florería, con datos del pedido.",
         shortDescription:

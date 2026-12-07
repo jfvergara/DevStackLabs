@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 import { getDictionary } from "@/data/dictionary";
-import { defaultLocale, locales, type Locale } from "@/lib/i18n";
+import { locales, type Locale } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 
-const siteUrl = "https://www.devstacklabs.com";
-const ogImage = "/og-image.svg";
+const ogImage = `${siteUrl}/og-image.png`;
 
 export function buildPageMetadata({
   locale,
@@ -17,39 +17,28 @@ export function buildPageMetadata({
   description?: string;
   path?: string;
 }): Metadata {
-  const dictionary = getDictionary(locale);
-  const fullTitle = title ? `${title} | DevStack Labs` : dictionary.site.title;
-  const fullDescription = description ?? dictionary.site.description;
-  const localizedPath =
-    locale === defaultLocale ? `/${locale}${path}` : `/${locale}${path}`;
+  const { site } = getDictionary(locale);
+  const fullTitle = title ? `${title} | DevStack Labs` : site.title;
+  const fullDescription = description ?? site.description;
+  const url = `${siteUrl}/${locale}${path}`;
 
   return {
     title: fullTitle,
     description: fullDescription,
     alternates: {
-      canonical: localizedPath,
+      canonical: url,
       languages: Object.fromEntries(
-        locales.map((currentLocale) => [
-          currentLocale,
-          `${siteUrl}/${currentLocale}${path}`,
-        ]),
+        locales.map((item) => [item, `${siteUrl}/${item}${path}`]),
       ),
     },
     openGraph: {
       type: "website",
-      url: `${siteUrl}${localizedPath}`,
+      url,
       title: fullTitle,
       description: fullDescription,
       siteName: "DevStack Labs",
-      locale: locale === "es" ? "es_ES" : "en_US",
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: "DevStack Labs",
-        },
-      ],
+      locale: locale === "es" ? "es_MX" : "en_US",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: "DevStack Labs" }],
     },
     twitter: {
       card: "summary_large_image",

@@ -1,56 +1,45 @@
 "use client";
 
 import Link from "next/link";
+import { Globe } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 import { locales, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 type LanguageSwitcherProps = {
   locale: Locale;
   label: string;
-  languages: Record<Locale, string>;
+  otherLanguageName: string;
+  className?: string;
 };
 
+/** Links to the same page in the other language. */
 export function LanguageSwitcher({
   locale,
   label,
-  languages,
+  otherLanguageName,
+  className,
 }: LanguageSwitcherProps) {
-  const pathname = usePathname();
-
-  function buildHref(targetLocale: Locale) {
-    const segments = pathname.split("/");
-
-    if (segments[1]) {
-      segments[1] = targetLocale;
-    }
-
-    const href = segments.join("/");
-
-    return href || `/${targetLocale}`;
-  }
+  const pathname = usePathname() ?? `/${locale}`;
+  const target = locales.find((item) => item !== locale) ?? locale;
+  const segments = pathname.split("/");
+  segments[1] = target;
+  const href = segments.join("/") || `/${target}`;
 
   return (
-    <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 p-1">
-      <span className="sr-only">{label}</span>
-      {locales.map((targetLocale) => {
-        const active = locale === targetLocale;
-
-        return (
-          <Link
-            key={targetLocale}
-            href={buildHref(targetLocale)}
-            aria-current={active ? "page" : undefined}
-            className={`rounded-full px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] transition ${
-              active
-                ? "bg-cyan-400 text-slate-950"
-                : "text-slate-300 hover:bg-white/8 hover:text-white"
-            }`}
-          >
-            {languages[targetLocale]}
-          </Link>
-        );
-      })}
-    </div>
+    <Link
+      href={href}
+      hrefLang={target}
+      lang={target}
+      aria-label={label}
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-slate-600 hover:text-slate-900",
+        className,
+      )}
+    >
+      <Globe className="h-4 w-4" aria-hidden="true" />
+      {otherLanguageName}
+    </Link>
   );
 }

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
+import { CtaSection } from "@/components/site/cta-section";
+import { PageHeader } from "@/components/site/page-header";
 import { getDictionary } from "@/data/dictionary";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getLocalizedHref, isValidLocale, type Locale } from "@/lib/i18n";
@@ -19,12 +20,12 @@ export async function generateMetadata({
     return {};
   }
 
-  const dictionary = getDictionary(locale);
+  const { about } = getDictionary(locale);
 
   return buildPageMetadata({
     locale,
-    title: dictionary.about.metaTitle,
-    description: dictionary.about.metaDescription,
+    title: about.metaTitle,
+    description: about.metaDescription,
     path: "/about",
   });
 }
@@ -37,23 +38,49 @@ export default async function AboutPage({ params }: AboutPageProps) {
   }
 
   const currentLocale = locale as Locale;
-  const dictionary = getDictionary(currentLocale);
+  const { about } = getDictionary(currentLocale);
 
   return (
-    <div className="container-shell py-16 sm:py-20">
-      <section className="mx-auto max-w-2xl">
-        <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-          {dictionary.about.title}
-        </h1>
-        <p className="mt-6 text-lg text-slate-300">
-          {dictionary.about.description}
-        </p>
-        <div className="mt-10">
-          <Button href={getLocalizedHref(currentLocale, "/contact")} size="lg">
-            {dictionary.about.ctaLabel}
-          </Button>
+    <>
+      <PageHeader title={about.title} description={about.lead} />
+
+      <section className="container-shell py-14 sm:py-20">
+        <div className="max-w-2xl space-y-6 text-lg leading-8 text-slate-700">
+          {about.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
       </section>
-    </div>
+
+      <section className="border-y border-slate-200 bg-slate-50">
+        <div className="container-shell py-14 sm:py-20">
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
+            {about.principlesTitle}
+          </h2>
+          <dl className="mt-10 grid gap-8 md:grid-cols-3">
+            {about.principles.map((principle, index) => (
+              <div key={principle.title} className="border-t border-slate-300 pt-5">
+                <dt className="text-base font-semibold text-slate-900">
+                  <span className="mr-2 text-slate-400 tabular-nums">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {principle.title}
+                </dt>
+                <dd className="mt-2 text-[15px] leading-6 text-slate-600">
+                  {principle.description}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <CtaSection
+        title={about.ctaTitle}
+        description={about.ctaDescription}
+        label={about.ctaLabel}
+        href={getLocalizedHref(currentLocale, "/contact")}
+      />
+    </>
   );
 }

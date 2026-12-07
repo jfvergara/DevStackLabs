@@ -73,68 +73,73 @@ export function ContactForm({ copy, recipientEmail }: ContactFormProps) {
       onSubmit={handleSubmit}
       noValidate
       suppressHydrationWarning
-      className="rounded-2xl border border-white/10 bg-slate-900/80 p-6 sm:p-8"
+      className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
     >
-      <div className="space-y-4">
+      <div className="space-y-5">
         <div>
-          <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-slate-300">
+          <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-slate-900">
             {copy.name}
           </label>
           <input
             id="contact-name"
             name="name"
             type="text"
+            autoComplete="name"
+            aria-invalid={submitted && !!submitErrors.name}
             value={values.name}
             onChange={(e) => updateField("name", e.target.value)}
             placeholder={copy.placeholders.name}
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 focus:border-cyan-300/50 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
           />
           {submitted && submitErrors.name ? (
-            <p className="mt-1.5 text-sm text-rose-300">{submitErrors.name}</p>
+            <p className="mt-1.5 text-sm text-red-600">{submitErrors.name}</p>
           ) : null}
         </div>
         <div>
-          <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-slate-300">
+          <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-slate-900">
             {copy.email}
           </label>
           <input
             id="contact-email"
             name="email"
             type="email"
+            autoComplete="email"
+            aria-invalid={submitted && !!submitErrors.email}
             value={values.email}
             onChange={(e) => updateField("email", e.target.value)}
             placeholder={copy.placeholders.email}
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 focus:border-cyan-300/50 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
           />
           {submitted && submitErrors.email ? (
-            <p className="mt-1.5 text-sm text-rose-300">{submitErrors.email}</p>
+            <p className="mt-1.5 text-sm text-red-600">{submitErrors.email}</p>
           ) : null}
         </div>
         <div>
-          <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-slate-300">
+          <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-slate-900">
             {copy.message}
           </label>
           <textarea
             id="contact-message"
             name="message"
-            rows={4}
+            rows={5}
+            aria-invalid={submitted && !!submitErrors.message}
             value={values.message}
             onChange={(e) => updateField("message", e.target.value)}
             placeholder={copy.placeholders.message}
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 focus:border-cyan-300/50 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
           />
           {submitted && submitErrors.message ? (
-            <p className="mt-1.5 text-sm text-rose-300">{submitErrors.message}</p>
+            <p className="mt-1.5 text-sm text-red-600">{submitErrors.message}</p>
           ) : null}
         </div>
       </div>
       <div className="mt-6">
-        <Button type="submit" size="lg">
+        <Button type="submit" size="lg" className="w-full sm:w-auto">
           {copy.submit}
         </Button>
       </div>
       {submitted && Object.keys(submitErrors).length === 0 ? (
-        <p className="mt-4 text-sm text-emerald-300">{copy.success}</p>
+        <p className="mt-4 text-sm text-emerald-700">{copy.success}</p>
       ) : null}
     </form>
   );

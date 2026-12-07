@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { Code2, Smartphone, Workflow, Globe } from "lucide-react";
 import { notFound } from "next/navigation";
 
-import { ServiceCard } from "@/components/site/cards";
-import { Button } from "@/components/ui/button";
+import { CtaSection } from "@/components/site/cta-section";
+import { PageHeader } from "@/components/site/page-header";
 import { getDictionary } from "@/data/dictionary";
+import { getProducts } from "@/data/products";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getLocalizedHref, isValidLocale, type Locale } from "@/lib/i18n";
+import { assetPath } from "@/lib/utils";
 
 type ServicesPageProps = {
   params: Promise<{ locale: string }>;
 };
+
+const serviceIcons = [Smartphone, Globe, Code2, Workflow];
 
 export async function generateMetadata({
   params,
@@ -20,12 +27,12 @@ export async function generateMetadata({
     return {};
   }
 
-  const dictionary = getDictionary(locale);
+  const { servicesPage } = getDictionary(locale);
 
   return buildPageMetadata({
     locale,
-    title: dictionary.servicesPage.metaTitle,
-    description: dictionary.servicesPage.metaDescription,
+    title: servicesPage.metaTitle,
+    description: servicesPage.metaDescription,
     path: "/services",
   });
 }
@@ -38,34 +45,77 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
   }
 
   const currentLocale = locale as Locale;
-  const dictionary = getDictionary(currentLocale);
+  const { servicesPage } = getDictionary(currentLocale);
+  const products = getProducts(currentLocale);
 
   return (
-    <div className="container-shell py-16 sm:py-20">
-      <section className="max-w-2xl">
-        <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-          {dictionary.servicesPage.title}
-        </h1>
-        <p className="mt-4 text-lg text-slate-300">
-          {dictionary.servicesPage.description}
-        </p>
+    <>
+      <PageHeader title={servicesPage.title} description={servicesPage.description} />
+
+      <section className="container-shell py-14 sm:py-20">
+        <div className="grid gap-5 sm:grid-cols-2">
+          {servicesPage.services.map((service, index) => {
+            const Icon = serviceIcons[index] ?? Code2;
+            return (
+              <article
+                key={service.title}
+                className="rounded-xl border border-slate-200 p-6 sm:p-8"
+              >
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-900">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h2 className="mt-5 text-lg font-semibold text-slate-900">
+                  {service.title}
+                </h2>
+                <p className="mt-2 text-[15px] leading-7 text-slate-600">
+                  {service.description}
+                </p>
+              </article>
+            );
+          })}
+        </div>
       </section>
 
-      <section className="mt-12">
-        <h2 className="text-xl font-semibold text-white">
-          {dictionary.servicesPage.catalogTitle}
-        </h2>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {dictionary.shared.services.map((service) => (
-            <ServiceCard key={service.title} {...service} />
-          ))}
-        </div>
-        <div className="mt-10">
-          <Button href={getLocalizedHref(currentLocale, "/contact")} size="lg">
-            {dictionary.servicesPage.ctaLabel}
-          </Button>
+      <section className="border-y border-slate-200 bg-slate-50">
+        <div className="container-shell grid items-center gap-8 py-14 sm:py-16 md:grid-cols-[1.4fr_1fr]">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
+              {servicesPage.proofTitle}
+            </h2>
+            <p className="mt-3 max-w-xl text-[15px] leading-7 text-slate-600">
+              {servicesPage.proofDescription}
+            </p>
+          </div>
+          <ul className="flex flex-wrap gap-6 md:justify-end">
+            {products.map((product) => (
+              <li key={product.slug}>
+                <Link
+                  href={product.productHref}
+                  className="flex flex-col items-center gap-2 text-sm font-medium text-slate-700 hover:text-slate-900"
+                >
+                  {product.iconPath ? (
+                    <Image
+                      src={assetPath(product.iconPath)}
+                      alt=""
+                      width={64}
+                      height={64}
+                      className="h-16 w-16 rounded-[16px] ring-1 ring-slate-900/5"
+                    />
+                  ) : null}
+                  {product.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-    </div>
+
+      <CtaSection
+        title={servicesPage.ctaTitle}
+        description={servicesPage.ctaDescription}
+        label={servicesPage.ctaLabel}
+        href={getLocalizedHref(currentLocale, "/contact")}
+      />
+    </>
   );
 }
