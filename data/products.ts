@@ -734,6 +734,76 @@ const productRecords: ProductRecord[] = [
       },
     },
   },
+  {
+    slug: "rentapro",
+    name: "Renta Pro",
+    status: "comingSoon",
+    techStack: ["iOS", "Flutter"],
+    // TODO: the name "Renta Pro" is not confirmed free in the stores yet (see
+    // rentaPro/RENTAPRO_BUILD_PROMPT.md section 1); if it changes, rename the
+    // slug, privacy entry, and icon too. When live: set demoHref, flip status
+    // to "live", add the app id to scripts/fetch-prices.mjs, add screenshots,
+    // and replace the placeholder icon.
+    demoHref: "",
+    secondaryCtaPath: "/products/rentapro/soporte",
+    iconPath: "/rentapro-icon.png",
+    content: {
+      en: {
+        audience: "For landlords",
+        tagline: "Your rents up to date, without spreadsheets.",
+        shortDescription:
+          "Rent collection, payment receipts, leases, and deposits for people who rent out apartments, houses, and retail spaces. Pay once. Works offline; your data and your tenants' data stay on your phone. No ads.",
+        overview:
+          "If you rent out a few apartments or a couple of retail spaces, you know the routine: a spreadsheet, a notebook, and WhatsApp chats to remember who paid. Renta Pro generates each month's rent on its own, applies every payment (including partial ones) to what's owed, and shows who is behind the moment you open it. Collect with a friendly WhatsApp message that includes your bank details, issue a numbered receipt in PDF, and keep leases, rent increases, deposits, and move-out settlements in order. Made for small landlords with one to fifteen properties.",
+        problem:
+          "Everything is stored locally on your device: your tenants' names, phone numbers, and payments never leave your phone. You don't need internet or an account. No third-party analytics or advertising; we don't share data with third parties.",
+        category: "Mobile app",
+        targetUsers: [
+          "Landlords with one to fifteen apartments, houses, or rooms",
+          "Owners of a few retail spaces or offices",
+          "Family buildings managed by one person",
+        ],
+        keyFeatures: [
+          "Who owes you and how much, as soon as you open the app",
+          "Monthly rent generated automatically, with partial payments and credit",
+          "Friendly WhatsApp reminders with your bank details",
+          "Numbered payment receipts in PDF, with the amount in words",
+          "Leases, rent increases, deposits, and move-out settlements",
+          "Income and expenses by property for the year, ready for your accountant",
+        ],
+        screenshots: [],
+        primaryCtaLabel: "Download on App Store",
+        secondaryCtaLabel: "Support",
+      },
+      es: {
+        audience: "Para quien renta inmuebles",
+        tagline: "Tus rentas al corriente, sin hojas de cálculo.",
+        shortDescription:
+          "Cobro de rentas, recibos de pago, contratos y depósitos para quien renta departamentos, casas y locales. Un solo pago. Funciona sin internet; tus datos y los de tus inquilinos quedan en tu celular. Sin publicidad.",
+        overview:
+          "Si rentas unos departamentos o un par de locales, conoces la rutina: una hoja de cálculo, una libreta y chats de WhatsApp para acordarte de quién pagó. Renta Pro genera sola la renta de cada mes, aplica cada pago (también los parciales) a lo que se debe y te muestra quién va atrasado en cuanto la abres. Cobra con un mensaje amable por WhatsApp con tus datos bancarios, entrega un recibo con folio en PDF y lleva en orden contratos, aumentos, depósitos y finiquitos. Pensada para caseros con uno a quince inmuebles.",
+        problem:
+          "Tu información vive en tu dispositivo: los nombres, teléfonos y pagos de tus inquilinos nunca salen de tu teléfono. No necesitas internet ni crear una cuenta. Sin publicidad, sin analítica de terceros y sin compartir datos con terceros.",
+        category: "App móvil",
+        targetUsers: [
+          "Caseros con uno a quince departamentos, casas o cuartos",
+          "Dueños de algunos locales u oficinas",
+          "Edificios familiares que administra una sola persona",
+        ],
+        keyFeatures: [
+          "Quién te debe y cuánto, en cuanto abres la app",
+          "Rentas que se generan solas cada mes, con pagos parciales y saldo a favor",
+          "Recordatorios amables por WhatsApp con tus datos bancarios",
+          "Recibos de pago con folio en PDF, con la cantidad con letra",
+          "Contratos, aumentos de renta, depósitos y finiquitos",
+          "Ingresos y gastos por inmueble del año, listos para tu contador",
+        ],
+        screenshots: [],
+        primaryCtaLabel: "Descargar en App Store",
+        secondaryCtaLabel: "Soporte",
+      },
+    },
+  },
 ];
 
 export function getProducts(locale: Locale): Product[] {

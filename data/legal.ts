@@ -115,6 +115,23 @@ export const privacyPolicies: Record<string, PrivacyPolicy> = {
       ],
     },
   },
+  rentapro: {
+    lastUpdated: "2026-12-18",
+    paragraphs: {
+      en: [
+        "Renta Pro does not collect or send personal data to external servers. All information you enter (properties, tenants, leases, charges, payments, receipts, expenses, your details) is stored only on your device.",
+        "Your tenants' information, including names, phone numbers, ID details, and payment history, never leaves your phone: the app has no server to send it to.",
+        "Renta Pro does not process payments or move money. It only records payments you received outside the app.",
+        "We do not use third-party analytics or advertising. We do not share data with third parties.",
+      ],
+      es: [
+        "Renta Pro no recopila ni envía datos personales a servidores externos. Toda la información que introduces (inmuebles, inquilinos, contratos, cargos, pagos, recibos, gastos, tus datos) se guarda únicamente en tu dispositivo.",
+        "La información de tus inquilinos, incluidos nombres, teléfonos, datos de identificación e historial de pagos, nunca sale de tu teléfono: la app no tiene un servidor al cual enviarla.",
+        "Renta Pro no procesa pagos ni mueve dinero. Solo registra los pagos que recibiste fuera de la app.",
+        "No utilizamos analytics de terceros ni publicidad. No compartimos datos con terceros.",
+      ],
+    },
+  },
 };
 
 export const legalSlugs = Object.keys(privacyPolicies);
