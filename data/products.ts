@@ -380,11 +380,9 @@ const productRecords: ProductRecord[] = [
   {
     slug: "banquetepro",
     name: "Banquete Pro",
-    status: "comingSoon",
+    status: "live",
     techStack: ["iOS", "Flutter"],
-    // TODO: when the App Store listing is live, set demoHref, flip status to
-    // "live", and add the app id to scripts/fetch-prices.mjs.
-    demoHref: "",
+    demoHref: "https://apps.apple.com/app/banquete-pro/id6844277485",
     secondaryCtaPath: "/products/banquetepro/soporte",
     iconPath: "/banquetepro-icon.png",
     content: {

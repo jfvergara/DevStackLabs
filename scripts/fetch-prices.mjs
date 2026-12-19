@@ -15,6 +15,7 @@ const apps = {
   obraclaro: "6760685801",
   tallerpro: "6776840314",
   floreriapro: "6808008218",
+  banquetepro: "6844277485",
 };
 
 // Latin America, North America, and the European stores where the apps sell.
