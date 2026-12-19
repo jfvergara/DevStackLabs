@@ -184,7 +184,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     home: {
       heroTitle: "Simple software for real businesses.",
       heroDescription:
-        "Apps to quote, estimate, and invoice from your phone, made for contractors, auto shops, flower shops, caterers, HVAC technicians, and salons. You pay once and that's it: no subscriptions, no monthly fees.",
+        "Apps to quote, estimate, and invoice from your phone, made for contractors, auto shops, flower shops, caterers, HVAC technicians, salons, bakers, and pest control. You pay once and that's it: no subscriptions, no monthly fees.",
       heroPrimaryCta: "See our apps",
       heroSecondaryCta: "Talk about your project",
       heroHighlights: ["One-time payment", "No subscriptions", "Try it free"],
@@ -229,7 +229,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       title: "About DevStack Labs",
       lead: "We are a software studio. We design, build, and publish our own apps, and we build custom software for other companies.",
       paragraphs: [
-        "We started with the trades: contractors, auto shops, flower shops, and caterers that still quote on paper or in spreadsheets. For them we built ObraClaro, Taller Pro, Florería Pro, and Banquete Pro, and next come Clima Pro for HVAC technicians and Estética Pro for salons: apps that turn a quote into a clear, professional document in minutes.",
+        "We started with the trades: contractors, auto shops, flower shops, and caterers that still quote on paper or in spreadsheets. For them we built ObraClaro, Taller Pro, Florería Pro, and Banquete Pro, and next come Clima Pro, Estética Pro, Repostería Pro, and Fumigación Pro: apps that turn a quote into a clear, professional document in minutes.",
         "Publishing our own products keeps us honest. We know what it takes to ship an app, get it through store review, and support the people who use it every day. We bring that same experience to client projects.",
       ],
       principlesTitle: "What guides our work",
@@ -436,7 +436,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     home: {
       heroTitle: "Software sencillo para negocios reales.",
       heroDescription:
-        "Apps para cotizar, presupuestar y facturar desde el celular, pensadas para contratistas, talleres, florerías, banquetes, técnicos de clima y salones de belleza. Pagas una sola vez y listo: sin suscripciones ni mensualidades.",
+        "Apps para cotizar, presupuestar y facturar desde el celular, pensadas para contratistas, talleres, florerías, banquetes, técnicos de clima, salones de belleza, reposteras y control de plagas. Pagas una sola vez y listo: sin suscripciones ni mensualidades.",
       heroPrimaryCta: "Ver nuestras apps",
       heroSecondaryCta: "Hablemos de tu proyecto",
       heroHighlights: ["Un solo pago", "Sin suscripciones", "Prueba gratis"],
@@ -481,7 +481,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       title: "Sobre DevStack Labs",
       lead: "Somos un estudio de software. Diseñamos, construimos y publicamos nuestras propias apps, y desarrollamos software a la medida para otras empresas.",
       paragraphs: [
-        "Empezamos por los oficios: contratistas, talleres, florerías y banquetes que todavía cotizan en papel o en hojas de cálculo. Para ellos hicimos ObraClaro, Taller Pro, Florería Pro y Banquete Pro, y vienen Clima Pro para técnicos de clima y Estética Pro para salones: apps que convierten una cotización en un documento claro y profesional en minutos.",
+        "Empezamos por los oficios: contratistas, talleres, florerías y banquetes que todavía cotizan en papel o en hojas de cálculo. Para ellos hicimos ObraClaro, Taller Pro, Florería Pro y Banquete Pro, y vienen Clima Pro, Estética Pro, Repostería Pro y Fumigación Pro: apps que convierten una cotización en un documento claro y profesional en minutos.",
         "Publicar nuestros propios productos nos obliga a hacer las cosas bien. Sabemos lo que cuesta lanzar una app, pasar la revisión de las tiendas y dar soporte a quien la usa todos los días. Esa misma experiencia la llevamos a los proyectos de nuestros clientes.",
       ],
       principlesTitle: "Lo que guía nuestro trabajo",

@@ -87,6 +87,34 @@ export const privacyPolicies: Record<string, PrivacyPolicy> = {
       ],
     },
   },
+  reposteriapro: {
+    lastUpdated: "2026-12-18",
+    paragraphs: {
+      en: [
+        "Repostería Pro does not collect or send personal data to external servers. All information you enter (clients, ingredients, recipes, orders, reference photos, documents, your business details) is stored only on your device.",
+        "Reference photos you choose are copied into the app's own storage on your phone. They are never uploaded.",
+        "We do not use third-party analytics or advertising. We do not share data with third parties.",
+      ],
+      es: [
+        "Repostería Pro no recopila ni envía datos personales a servidores externos. Toda la información que introduces (clientes, ingredientes, recetas, pedidos, fotos de referencia, documentos, datos de tu negocio) se guarda únicamente en tu dispositivo.",
+        "Las fotos de referencia que eliges se copian al espacio de la app en tu teléfono. Nunca se suben a ningún lado.",
+        "No utilizamos analytics de terceros ni publicidad. No compartimos datos con terceros.",
+      ],
+    },
+  },
+  fumigacionpro: {
+    lastUpdated: "2026-12-18",
+    paragraphs: {
+      en: [
+        "Fumigación Pro does not collect or send personal data to external servers. All information you enter (clients, services, applied products, certificates, documents, your business details) is stored only on your device.",
+        "We do not use third-party analytics or advertising. We do not share data with third parties.",
+      ],
+      es: [
+        "Fumigación Pro no recopila ni envía datos personales a servidores externos. Toda la información que introduces (clientes, servicios, productos aplicados, constancias, documentos, datos de tu negocio) se guarda únicamente en tu dispositivo.",
+        "No utilizamos analytics de terceros ni publicidad. No compartimos datos con terceros.",
+      ],
+    },
+  },
 };
 
 export const legalSlugs = Object.keys(privacyPolicies);

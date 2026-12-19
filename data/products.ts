@@ -596,6 +596,144 @@ const productRecords: ProductRecord[] = [
       },
     },
   },
+  {
+    slug: "reposteriapro",
+    name: "Repostería Pro",
+    status: "comingSoon",
+    techStack: ["iOS", "Flutter"],
+    // TODO: when the App Store listing is live, set demoHref, flip status to
+    // "live", add the app id to scripts/fetch-prices.mjs, and add the real
+    // screenshots. The icon is a placeholder drawn to the spec in
+    // reposteriaPro/REPOSTERIAPRO_BUILD_PROMPT.md: replace it with the app's.
+    demoHref: "",
+    secondaryCtaPath: "/products/reposteriapro/soporte",
+    iconPath: "/reposteriapro-icon.png",
+    content: {
+      en: {
+        audience: "For bakers and cake shops",
+        tagline: "Cost your recipes, quote with margin, deliver on time.",
+        shortDescription:
+          "Recipe costing, custom orders, and deposits for home bakers and cake shops. Works offline; your data stays on your phone. No ads.",
+        overview:
+          "Most bakers don't know what their cake really costs, so they charge what the competition charges and lose money when butter goes up. Repostería Pro costs every recipe from what you paid for each ingredient, including base recipes like sponges and frostings, suggests a price with your margin, and shows which recipes change when an ingredient price changes. Orders carry flavor, filling, design notes, and a reference photo, and the production view tells you what to bake tomorrow and what to buy.",
+        problem:
+          "Everything is stored locally on your device, including your recipes and reference photos. You don't need internet to quote or take orders. No third-party analytics or advertising; we don't share data with third parties.",
+        category: "Mobile app",
+        targetUsers: [
+          "Home bakers who work on order",
+          "Neighborhood cake shops and dessert tables",
+          "Cookie, cupcake, and gelatin makers",
+        ],
+        keyFeatures: [
+          "Recipe costing with base recipes, overhead, and your labor",
+          "Suggested price from your margin, with what you actually earn",
+          "Change an ingredient price and see every recipe it affects",
+          "Orders with flavor, filling, design notes, and a reference photo",
+          "Tomorrow's production: what to bake and what to buy",
+          "Deposit and balance due, WhatsApp messages, and it works offline",
+        ],
+        screenshots: [],
+        primaryCtaLabel: "Download on App Store",
+        secondaryCtaLabel: "Support",
+      },
+      es: {
+        audience: "Para reposteras y pastelerías",
+        tagline: "Costea tus recetas, cotiza con margen, entrega a tiempo.",
+        shortDescription:
+          "Costeo de recetas, pedidos por encargo y anticipos para reposteras y pastelerías. Funciona sin internet; tus datos quedan en tu celular. Sin publicidad.",
+        overview:
+          "La mayoría de las reposteras no sabe cuánto le cuesta su pastel, cobra lo que cobra la competencia y trabaja gratis cuando sube la mantequilla. Repostería Pro costea cada receta con lo que pagaste por cada ingrediente, incluidas las recetas base como panes y betunes, te sugiere un precio con tu margen y te muestra qué recetas cambian cuando sube un ingrediente. Los pedidos llevan sabor, relleno, notas de diseño y foto de referencia, y la producción te dice qué hornear mañana y qué comprar.",
+        problem:
+          "Tu información vive en tu dispositivo, incluidas tus recetas y fotos de referencia: puedes cotizar y tomar pedidos sin depender de la señal. Sin publicidad, sin analítica de terceros y sin compartir datos con terceros.",
+        category: "App móvil",
+        targetUsers: [
+          "Reposteras en casa que trabajan por encargo",
+          "Pastelerías de barrio y mesas de postres",
+          "Galletas, cupcakes y gelatinas por pedido",
+        ],
+        keyFeatures: [
+          "Costeo de recetas con recetas base, indirectos y tu mano de obra",
+          "Precio sugerido con tu margen, y lo que de verdad ganas",
+          "Cambia el precio de un ingrediente y ve todas las recetas que afecta",
+          "Pedidos con sabor, relleno, notas de diseño y foto de referencia",
+          "Producción de mañana: qué hornear y qué comprar",
+          "Anticipo y saldo, mensajes de WhatsApp, y funciona sin internet",
+        ],
+        screenshots: [],
+        primaryCtaLabel: "Descargar en App Store",
+        secondaryCtaLabel: "Soporte",
+      },
+    },
+  },
+  {
+    slug: "fumigacionpro",
+    name: "Fumigación Pro",
+    status: "comingSoon",
+    techStack: ["iOS", "Flutter"],
+    // TODO: when the App Store listing is live, set demoHref, flip status to
+    // "live", add the app id to scripts/fetch-prices.mjs, and add the real
+    // screenshots. The icon is a placeholder drawn to the spec in
+    // fumigacionPro/FUMIGACIONPRO_BUILD_PROMPT.md: replace it with the app's.
+    demoHref: "",
+    secondaryCtaPath: "/products/fumigacionpro/soporte",
+    iconPath: "/fumigacionpro-icon.png",
+    content: {
+      en: {
+        audience: "For pest control businesses",
+        tagline: "Service certificates, applied products, and billing for pest control.",
+        shortDescription:
+          "Quotes, work orders, service certificates, and invoices for pest control, with applied products and expiry dates. Works offline; your data stays on your phone. No ads.",
+        overview:
+          "Restaurants, schools, and clinics ask their pest control provider for a service certificate after every visit, and most providers still type it in a word processor. Fumigación Pro issues a numbered service certificate as a PDF on the spot, with the pests, treated areas, and every product applied with its active ingredient, registration, and dose. It shows which certificates are about to expire so you know who to call for the next service, and how much of each product you used this month.",
+        problem:
+          "Everything is stored locally on your device. You don't need internet to issue a certificate on site. No third-party analytics or advertising; we don't share data with third parties.",
+        category: "Mobile app",
+        targetUsers: [
+          "Independent pest control technicians",
+          "Small pest control companies",
+          "Termite, sanitization, and bird control services",
+        ],
+        keyFeatures: [
+          "Service certificate in PDF with its own number and expiry date",
+          "Applied products with active ingredient, registration, dose, and area",
+          "Certificates about to expire, with the WhatsApp message ready",
+          "Product usage by month",
+          "Quotes by square meter, work orders, and invoices with deposit",
+          "Works offline, on site",
+        ],
+        screenshots: [],
+        primaryCtaLabel: "Download on App Store",
+        secondaryCtaLabel: "Support",
+      },
+      es: {
+        audience: "Para control de plagas",
+        tagline: "Constancias, productos aplicados y cobro de tus servicios de control de plagas.",
+        shortDescription:
+          "Cotizaciones, órdenes de servicio, constancias y facturas para control de plagas, con productos aplicados y vigencias. Funciona sin internet; tus datos quedan en tu celular. Sin publicidad.",
+        overview:
+          "Restaurantes, escuelas y consultorios le piden a su fumigador una constancia después de cada servicio, y la mayoría todavía la hace en Word. Fumigación Pro emite la constancia de servicio en PDF en el momento, con folio, plagas, áreas tratadas y cada producto aplicado con su ingrediente activo, registro y dosis. Te muestra qué constancias están por vencer para que sepas a quién llamar, y cuánto usaste de cada producto en el mes.",
+        problem:
+          "Tu información vive en tu dispositivo: puedes emitir la constancia en el lugar sin depender de la señal. Sin publicidad, sin analítica de terceros y sin compartir datos con terceros.",
+        category: "App móvil",
+        targetUsers: [
+          "Fumigadores independientes",
+          "Empresas pequeñas de control de plagas",
+          "Control de termitas, sanitización y control de aves",
+        ],
+        keyFeatures: [
+          "Constancia de servicio en PDF con folio propio y vigencia",
+          "Productos aplicados con ingrediente activo, registro, dosis y área",
+          "Constancias por vencer, con el mensaje de WhatsApp listo",
+          "Consumo de productos por mes",
+          "Cotizaciones por m², órdenes de servicio y facturas con anticipo",
+          "Funciona sin internet, en el lugar del servicio",
+        ],
+        screenshots: [],
+        primaryCtaLabel: "Descargar en App Store",
+        secondaryCtaLabel: "Soporte",
+      },
+    },
+  },
 ];
 
 export function getProducts(locale: Locale): Product[] {
