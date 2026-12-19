@@ -59,6 +59,19 @@ export const privacyPolicies: Record<string, PrivacyPolicy> = {
       ],
     },
   },
+  climapro: {
+    lastUpdated: "2026-12-18",
+    paragraphs: {
+      en: [
+        "Clima Pro does not collect or send personal data to external servers. All information you enter (clients, units, readings, documents, your business details) is stored only on your device.",
+        "We do not use third-party analytics or advertising. We do not share data with third parties.",
+      ],
+      es: [
+        "Clima Pro no recopila ni envía datos personales a servidores externos. Toda la información que introduces (clientes, equipos, mediciones, documentos, datos de tu negocio) se guarda únicamente en tu dispositivo.",
+        "No utilizamos analytics de terceros ni publicidad. No compartimos datos con terceros.",
+      ],
+    },
+  },
 };
 
 export const legalSlugs = Object.keys(privacyPolicies);

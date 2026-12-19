@@ -261,36 +261,38 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      <section className="container-shell py-16 sm:py-20">
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
-          {productDetail.screenshotsTitle}
-        </h2>
-        <ul
-          className={`mt-8 grid grid-cols-2 gap-x-5 gap-y-10 ${
-            product.screenshots.length <= 4
-              ? "sm:grid-cols-4 lg:mx-auto lg:max-w-4xl"
-              : "sm:grid-cols-3 lg:grid-cols-6"
-          }`}
-        >
-          {product.screenshots
-            .filter((shot) => shot.imagePath)
-            .map((shot) => (
-              <li key={shot.title}>
-                <PhoneShot
-                  src={shot.imagePath!}
-                  alt={shot.title}
-                  className="rounded-[1.1rem]"
-                />
-                <h3 className="mt-4 text-sm font-semibold text-slate-900">
-                  {shot.title}
-                </h3>
-                <p className="mt-1 text-sm leading-5 text-slate-500">
-                  {shot.caption}
-                </p>
-              </li>
-            ))}
-        </ul>
-      </section>
+      {product.screenshots.length > 0 ? (
+        <section className="container-shell py-16 sm:py-20">
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
+            {productDetail.screenshotsTitle}
+          </h2>
+          <ul
+            className={`mt-8 grid grid-cols-2 gap-x-5 gap-y-10 ${
+              product.screenshots.length <= 4
+                ? "sm:grid-cols-4 lg:mx-auto lg:max-w-4xl"
+                : "sm:grid-cols-3 lg:grid-cols-6"
+            }`}
+          >
+            {product.screenshots
+              .filter((shot) => shot.imagePath)
+              .map((shot) => (
+                <li key={shot.title}>
+                  <PhoneShot
+                    src={shot.imagePath!}
+                    alt={shot.title}
+                    className="rounded-[1.1rem]"
+                  />
+                  <h3 className="mt-4 text-sm font-semibold text-slate-900">
+                    {shot.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-5 text-slate-500">
+                    {shot.caption}
+                  </p>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="border-y border-slate-200 bg-slate-50">
         <div className="container-shell grid gap-12 py-16 sm:py-20 lg:grid-cols-2">

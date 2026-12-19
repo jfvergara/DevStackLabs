@@ -456,6 +456,77 @@ const productRecords: ProductRecord[] = [
       },
     },
   },
+  {
+    slug: "climapro",
+    name: "Clima Pro",
+    status: "comingSoon",
+    techStack: ["iOS", "Flutter"],
+    // TODO: when the App Store listing is live, set demoHref, flip status to
+    // "live", add the app id to scripts/fetch-prices.mjs, and add the real
+    // screenshots from the app's store-assets/ (the product page hides the
+    // gallery while the list is empty). The icon is a placeholder drawn to
+    // the spec in climaPro/CLIMAPRO_BUILD_PROMPT.md: replace it with the
+    // app's real icon.
+    demoHref: "",
+    secondaryCtaPath: "/products/climapro/soporte",
+    iconPath: "/climapro-icon.png",
+    content: {
+      en: {
+        audience: "For HVAC technicians",
+        tagline: "Your units, your service calls, and your maintenance, in one place.",
+        shortDescription:
+          "Quotes, work orders, and invoices for air conditioning and refrigeration technicians, with each client's units, a technical report, and maintenance due dates. Works offline; your data stays on your phone. No ads.",
+        overview:
+          "An AC technician doesn't service clients, they service units: three mini-splits in one house, the commercial fridge in a store. Clima Pro keeps each client's units with their brand, capacity, refrigerant, and service history, adds your readings to the same PDF you charge with, and shows which units are due for maintenance so you know who to call. Made for independent mini-split technicians, installers, and small refrigeration shops.",
+        problem:
+          "Everything is stored locally on your device. You don't need internet to create or edit documents. Ideal on the roof, in the machine room, or at the client's home. No third-party analytics or advertising; we don't share data with third parties.",
+        category: "Mobile app",
+        targetUsers: [
+          "Independent mini-split and air conditioning technicians",
+          "Installers and small refrigeration shops",
+          "Commercial refrigeration: store fridges and cold rooms",
+        ],
+        keyFeatures: [
+          "Client units: brand, model, serial number, capacity, refrigerant, and service history",
+          "Technical report: pressures, temperatures, amperage, and refrigerant charge, inside the PDF",
+          "Maintenance: which units are due and who to notify, with the WhatsApp message ready",
+          "Quotes, work orders, and invoices with lines, units, and tax",
+          "Deposit and balance due, plus a schedule of service calls",
+          "Export as PDF or image and work offline on your phone",
+        ],
+        screenshots: [],
+        primaryCtaLabel: "Download on App Store",
+        secondaryCtaLabel: "Support",
+      },
+      es: {
+        audience: "Para técnicos de clima",
+        tagline: "Tus equipos, tus servicios y tus mantenimientos, en un solo lugar.",
+        shortDescription:
+          "Cotizaciones, órdenes de servicio y facturas para técnicos de aire acondicionado y refrigeración, con los equipos de cada cliente, reporte técnico y mantenimientos. Funciona sin internet; tus datos quedan en tu celular. Sin publicidad.",
+        overview:
+          "Un técnico de clima no atiende clientes: atiende equipos. Tres minisplits en una casa, el refrigerador de una tienda. Clima Pro guarda los equipos de cada cliente con su marca, capacidad, refrigerante e historial de servicios, agrega tus mediciones al mismo PDF con el que cobras y te muestra a qué equipos ya les toca mantenimiento para que sepas a quién llamar. Pensada para técnicos independientes de minisplit, instaladores y pequeños talleres de refrigeración.",
+        problem:
+          "Tu información vive en tu dispositivo: puedes crear y editar sin depender de la señal (ideal en la azotea, en el cuarto de máquinas o en casa del cliente). Sin publicidad, sin analítica de terceros y sin compartir datos con terceros.",
+        category: "App móvil",
+        targetUsers: [
+          "Técnicos independientes de minisplit y aire acondicionado",
+          "Instaladores y pequeños talleres de refrigeración",
+          "Refrigeración comercial: refrigeradores de tienda y cámaras frías",
+        ],
+        keyFeatures: [
+          "Equipos de cada cliente: marca, modelo, número de serie, capacidad, refrigerante e historial de servicios",
+          "Reporte técnico: presiones, temperaturas, amperaje y carga de gas, dentro del PDF",
+          "Mantenimientos: qué equipos ya vencieron y a quién avisar, con el mensaje de WhatsApp listo",
+          "Cotizaciones, órdenes de servicio y facturas con líneas, unidades e IVA",
+          "Anticipo y saldo por pagar, y agenda de servicios",
+          "Exporta en PDF o imagen y trabaja sin internet: WhatsApp, impresión o archivo, incluso en la azotea",
+        ],
+        screenshots: [],
+        primaryCtaLabel: "Descargar en App Store",
+        secondaryCtaLabel: "Soporte",
+      },
+    },
+  },
 ];
 
 export function getProducts(locale: Locale): Product[] {
