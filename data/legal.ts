@@ -72,6 +72,21 @@ export const privacyPolicies: Record<string, PrivacyPolicy> = {
       ],
     },
   },
+  esteticapro: {
+    lastUpdated: "2026-12-18",
+    paragraphs: {
+      en: [
+        "Estética Pro does not collect or send personal data to external servers. All information you enter (clients, appointments, color formulas, allergies, commissions, documents, your business details) is stored only on your device.",
+        "Formulas and allergies are information about your clients. They never leave your phone: the app has no server to send them to.",
+        "We do not use third-party analytics or advertising. We do not share data with third parties.",
+      ],
+      es: [
+        "Estética Pro no recopila ni envía datos personales a servidores externos. Toda la información que introduces (clientes, citas, fórmulas de color, alergias, comisiones, documentos, datos de tu negocio) se guarda únicamente en tu dispositivo.",
+        "Las fórmulas y alergias son información de tus clientas. Nunca salen de tu teléfono: la app no tiene un servidor al cual enviarlas.",
+        "No utilizamos analytics de terceros ni publicidad. No compartimos datos con terceros.",
+      ],
+    },
+  },
 };
 
 export const legalSlugs = Object.keys(privacyPolicies);

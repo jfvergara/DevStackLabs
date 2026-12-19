@@ -527,6 +527,75 @@ const productRecords: ProductRecord[] = [
       },
     },
   },
+  {
+    slug: "esteticapro",
+    name: "Estética Pro",
+    status: "comingSoon",
+    techStack: ["iOS", "Flutter"],
+    // TODO: when the App Store listing is live, set demoHref, flip status to
+    // "live", add the app id to scripts/fetch-prices.mjs, and add the real
+    // screenshots. The icon is a placeholder drawn to the spec in
+    // esteticaPro/ESTETICAPRO_BUILD_PROMPT.md: replace it with the app's.
+    demoHref: "",
+    secondaryCtaPath: "/products/esteticapro/soporte",
+    iconPath: "/esteticapro-icon.png",
+    content: {
+      en: {
+        audience: "For salons and barbershops",
+        tagline: "Appointments, payments, and commissions for your salon, with no monthly fees.",
+        shortDescription:
+          "Appointments by stylist, sales receipts, client color formulas, and weekly commissions for salons, barbershops, and nail studios. Pay once. Works offline; your data stays on your phone. No ads.",
+        overview:
+          "A salon runs on appointments, not quotes. Estética Pro shows each stylist's day at a glance, turns an appointment into a receipt in one tap, keeps every client's color formulas and allergies, and adds up each stylist's commission for the week. Made for neighborhood salons, barbershops, and nail, lash, and brow studios. You pay once: no subscription.",
+        problem:
+          "Everything is stored locally on your device, including formulas and allergies. You don't need internet to book or charge. No third-party analytics or advertising; we don't share data with third parties.",
+        category: "Mobile app",
+        targetUsers: [
+          "Neighborhood salons with one to six chairs",
+          "Barbershops",
+          "Nail, lash, and brow studios, and independent stylists",
+        ],
+        keyFeatures: [
+          "Day view by stylist: every appointment, with overlap warnings",
+          "Charge an appointment in one tap: the receipt comes with its services",
+          "Client file: color formulas, allergies, and past visits",
+          "Commissions by stylist for the week, fortnight, or month, ready to share",
+          "Quotes with deposit for brides and packages",
+          "WhatsApp confirmations and reminders, and it works offline",
+        ],
+        screenshots: [],
+        primaryCtaLabel: "Download on App Store",
+        secondaryCtaLabel: "Support",
+      },
+      es: {
+        audience: "Para salones y barberías",
+        tagline: "Citas, cobros y comisiones de tu salón, sin mensualidades.",
+        shortDescription:
+          "Agenda por profesional, notas de venta, ficha de fórmulas de cada clienta y comisiones de la semana para salones, barberías y estudios de uñas. Un solo pago. Funciona sin internet; tus datos quedan en tu celular. Sin publicidad.",
+        overview:
+          "Un salón vive de citas, no de cotizaciones. Estética Pro te muestra el día de cada profesional de un vistazo, convierte la cita en nota con un toque, guarda la fórmula y las alergias de cada clienta y suma la comisión de cada estilista de la semana. Pensada para estéticas de barrio, barberías y estudios de uñas, pestañas y cejas. Pagas una vez: sin mensualidades.",
+        problem:
+          "Tu información vive en tu dispositivo, incluidas las fórmulas y alergias de tus clientas: puedes agendar y cobrar sin depender de la señal. Sin publicidad, sin analítica de terceros y sin compartir datos con terceros.",
+        category: "App móvil",
+        targetUsers: [
+          "Estéticas de barrio de una a seis sillas",
+          "Barberías",
+          "Estudios de uñas, pestañas y cejas, y estilistas independientes",
+        ],
+        keyFeatures: [
+          "Agenda del día por profesional: todas las citas, con aviso de empalmes",
+          "Cobra la cita en un toque: la nota sale con sus servicios",
+          "Ficha de cada clienta: fórmulas de color, alergias y visitas anteriores",
+          "Comisiones por profesional de la semana, quincena o mes, listas para compartir",
+          "Cotizaciones con anticipo para novias y paquetes",
+          "Confirmaciones y recordatorios por WhatsApp, y funciona sin internet",
+        ],
+        screenshots: [],
+        primaryCtaLabel: "Descargar en App Store",
+        secondaryCtaLabel: "Soporte",
+      },
+    },
+  },
 ];
 
 export function getProducts(locale: Locale): Product[] {
