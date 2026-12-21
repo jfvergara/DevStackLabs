@@ -462,11 +462,9 @@ const productRecords: ProductRecord[] = [
     status: "comingSoon",
     techStack: ["iOS", "Flutter"],
     // TODO: when the App Store listing is live, set demoHref, flip status to
-    // "live", add the app id to scripts/fetch-prices.mjs, and add the real
-    // screenshots from the app's store-assets/ (the product page hides the
-    // gallery while the list is empty). The icon is a placeholder drawn to
-    // the spec in climaPro/CLIMAPRO_BUILD_PROMPT.md: replace it with the
-    // app's real icon.
+    // "live" and add the app id to scripts/fetch-prices.mjs. Icon and
+    // screenshots are the app's real ones (climaPro assets/branding and the
+    // simulator captures with the demo shop "Climas del Valle").
     demoHref: "",
     secondaryCtaPath: "/products/climapro/soporte",
     iconPath: "/climapro-icon.png",
@@ -494,7 +492,13 @@ const productRecords: ProductRecord[] = [
           "Deposit and balance due, plus a schedule of service calls",
           "Export as PDF or image and work offline on your phone",
         ],
-        screenshots: [],
+        screenshots: [
+          { title: "Who is due for maintenance", caption: "Overdue and upcoming units, grouped by client, with the WhatsApp message ready.", imagePath: "/climapro/mantenimientos.png" },
+          { title: "Your readings, per unit", caption: "Pressures, temperatures, amperage, and refrigerant charge for every visit.", imagePath: "/climapro/equipos-atendidos.png" },
+          { title: "Technical report in the PDF", caption: "Your client sees what you did next to what you charge.", imagePath: "/climapro/reporte-pdf.png" },
+          { title: "Every unit with its history", caption: "Brand, capacity, refrigerant, and every service call.", imagePath: "/climapro/ficha-equipo.png" },
+          { title: "Deposit and balance", caption: "Take the installation deposit and know what is still owed.", imagePath: "/climapro/anticipo-saldo.png" },
+        ],
         primaryCtaLabel: "Download on App Store",
         secondaryCtaLabel: "Support",
       },
@@ -521,7 +525,13 @@ const productRecords: ProductRecord[] = [
           "Anticipo y saldo por pagar, y agenda de servicios",
           "Exporta en PDF o imagen y trabaja sin internet: WhatsApp, impresión o archivo, incluso en la azotea",
         ],
-        screenshots: [],
+        screenshots: [
+          { title: "¿A quién le toca mantenimiento?", caption: "Vencidos y próximos, agrupados por cliente, con el WhatsApp listo.", imagePath: "/climapro/mantenimientos.png" },
+          { title: "Tus mediciones, por equipo", caption: "Presiones, temperaturas, amperaje y carga de gas de cada visita.", imagePath: "/climapro/equipos-atendidos.png" },
+          { title: "Reporte técnico en el PDF", caption: "Tu cliente ve lo que hiciste junto con lo que cobras.", imagePath: "/climapro/reporte-pdf.png" },
+          { title: "Cada equipo con su historial", caption: "Marca, capacidad, refrigerante y todos sus servicios.", imagePath: "/climapro/ficha-equipo.png" },
+          { title: "Anticipo y saldo", caption: "Cobra el anticipo de la instalación y sabe cuánto falta.", imagePath: "/climapro/anticipo-saldo.png" },
+        ],
         primaryCtaLabel: "Descargar en App Store",
         secondaryCtaLabel: "Soporte",
       },
@@ -533,9 +543,9 @@ const productRecords: ProductRecord[] = [
     status: "comingSoon",
     techStack: ["iOS", "Flutter"],
     // TODO: when the App Store listing is live, set demoHref, flip status to
-    // "live", add the app id to scripts/fetch-prices.mjs, and add the real
-    // screenshots. The icon is a placeholder drawn to the spec in
-    // esteticaPro/ESTETICAPRO_BUILD_PROMPT.md: replace it with the app's.
+    // "live" and add the app id to scripts/fetch-prices.mjs. Icon and
+    // screenshots are the app's real ones (esteticaPro assets/branding and the
+    // simulator captures with the demo salon "Estudio Magnolia").
     demoHref: "",
     secondaryCtaPath: "/products/esteticapro/soporte",
     iconPath: "/esteticapro-icon.png",
@@ -563,7 +573,13 @@ const productRecords: ProductRecord[] = [
           "Quotes with deposit for brides and packages",
           "WhatsApp confirmations and reminders, and it works offline",
         ],
-        screenshots: [],
+        screenshots: [
+          { title: "Each stylist's day", caption: "Every appointment by chair, at a glance.", imagePath: "/esteticapro/agenda.png" },
+          { title: "Charge in one tap", caption: "The receipt comes with the booked services. Add products and done.", imagePath: "/esteticapro/cobrar.png" },
+          { title: "Every client's formula", caption: "Allergies, formulas, and what was done last time.", imagePath: "/esteticapro/ficha.png" },
+          { title: "Commissions add up", caption: "By week, fortnight, or month, with no sums by hand.", imagePath: "/esteticapro/comisiones.png" },
+          { title: "Clear accounts with your team", caption: "Each receipt with its commission, ready to share.", imagePath: "/esteticapro/detalle-comisiones.png" },
+        ],
         primaryCtaLabel: "Download on App Store",
         secondaryCtaLabel: "Support",
       },
@@ -590,7 +606,13 @@ const productRecords: ProductRecord[] = [
           "Cotizaciones con anticipo para novias y paquetes",
           "Confirmaciones y recordatorios por WhatsApp, y funciona sin internet",
         ],
-        screenshots: [],
+        screenshots: [
+          { title: "La agenda de cada profesional", caption: "Todo el día de tu salón de un vistazo, por silla.", imagePath: "/esteticapro/agenda.png" },
+          { title: "Cobra la cita en un toque", caption: "La nota sale con los servicios. Agrega productos y listo.", imagePath: "/esteticapro/cobrar.png" },
+          { title: "La fórmula de cada clienta", caption: "Alergias, fórmulas y lo que se le hizo la última vez.", imagePath: "/esteticapro/ficha.png" },
+          { title: "Las comisiones salen solas", caption: "Por semana, quincena o mes, sin hacer cuentas.", imagePath: "/esteticapro/comisiones.png" },
+          { title: "Cuentas claras con tu equipo", caption: "Cada nota con su comisión, lista para compartir.", imagePath: "/esteticapro/detalle-comisiones.png" },
+        ],
         primaryCtaLabel: "Descargar en App Store",
         secondaryCtaLabel: "Soporte",
       },

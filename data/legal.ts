@@ -60,29 +60,37 @@ export const privacyPolicies: Record<string, PrivacyPolicy> = {
     },
   },
   climapro: {
-    lastUpdated: "2026-12-18",
+    lastUpdated: "2026-12-20",
     paragraphs: {
       en: [
         "Clima Pro does not collect or send personal data to external servers. All information you enter (clients, units, readings, documents, your business details) is stored only on your device.",
+        "The app only asks for access to your photos so you can pick your business logo.",
+        "The one-time purchase that unlocks the app is processed by the store (App Store or Google Play); Clima Pro does not receive or store your payment details.",
         "We do not use third-party analytics or advertising. We do not share data with third parties.",
       ],
       es: [
         "Clima Pro no recopila ni envía datos personales a servidores externos. Toda la información que introduces (clientes, equipos, mediciones, documentos, datos de tu negocio) se guarda únicamente en tu dispositivo.",
+        "La app solo pide acceso a tus fotos para que elijas el logo de tu negocio.",
+        "La compra única que desbloquea la app la procesa la tienda (App Store o Google Play); Clima Pro no recibe ni guarda tus datos de pago.",
         "No utilizamos analytics de terceros ni publicidad. No compartimos datos con terceros.",
       ],
     },
   },
   esteticapro: {
-    lastUpdated: "2026-12-18",
+    lastUpdated: "2026-12-20",
     paragraphs: {
       en: [
-        "Estética Pro does not collect or send personal data to external servers. All information you enter (clients, appointments, color formulas, allergies, commissions, documents, your business details) is stored only on your device.",
-        "Formulas and allergies are information about your clients. They never leave your phone: the app has no server to send them to.",
+        "Estética Pro does not collect or send personal data to external servers. All information you enter (clients, appointments, color formulas, allergies, staff, commissions, documents, your business details) is stored only on your device.",
+        "Formulas, allergies, and preferences are information about your clients. They never leave your phone: the app has no account, server, sync, or cloud backup. They only leave if you choose to share a client file or a document yourself, for example over WhatsApp.",
+        "The app only asks for access to your photos so you can pick your salon logo. It does not access your location, contacts, camera, or calendar.",
+        "The one-time purchase that unlocks the app is processed by the store (App Store or Google Play); Estética Pro does not receive or store your payment details.",
         "We do not use third-party analytics or advertising. We do not share data with third parties.",
       ],
       es: [
-        "Estética Pro no recopila ni envía datos personales a servidores externos. Toda la información que introduces (clientes, citas, fórmulas de color, alergias, comisiones, documentos, datos de tu negocio) se guarda únicamente en tu dispositivo.",
-        "Las fórmulas y alergias son información de tus clientas. Nunca salen de tu teléfono: la app no tiene un servidor al cual enviarlas.",
+        "Estética Pro no recopila ni envía datos personales a servidores externos. Toda la información que introduces (clientes, citas, fórmulas de color, alergias, profesionales, comisiones, documentos, datos de tu salón) se guarda únicamente en tu dispositivo.",
+        "Las fórmulas, alergias y preferencias son información de tus clientas. Nunca salen de tu teléfono: la app no tiene cuenta, servidor, sincronización ni respaldo en la nube. Solo salen si tú decides compartir una ficha o un documento, por ejemplo por WhatsApp.",
+        "La app solo pide acceso a tus fotos para que elijas el logo de tu salón. No accede a tu ubicación, contactos, cámara ni calendario.",
+        "La compra única que desbloquea la app la procesa la tienda (App Store o Google Play); Estética Pro no recibe ni guarda tus datos de pago.",
         "No utilizamos analytics de terceros ni publicidad. No compartimos datos con terceros.",
       ],
     },
