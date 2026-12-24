@@ -163,7 +163,7 @@ const productRecords: ProductRecord[] = [
     slug: "tallerpro",
     name: "Taller Pro",
     status: "live",
-    techStack: ["iOS", "Android", "React Native"],
+    techStack: ["iOS", "Flutter"],
     demoHref: "https://apps.apple.com/app/taller-pro/id6776840314",
     // TODO: add once the Play Store listing is public (com.tallerpro.app returns 404 as of 2026-12-07):
     // playStoreHref: "https://play.google.com/store/apps/details?id=com.tallerpro.app",
@@ -272,7 +272,7 @@ const productRecords: ProductRecord[] = [
     slug: "floreriapro",
     name: "Florería Pro",
     status: "live",
-    techStack: ["iOS", "Android", "Flutter"],
+    techStack: ["iOS", "Flutter"],
     // TODO: add once the Play Store listing is published:
     // playStoreHref: "https://play.google.com/store/apps/details?id=com.floreriapro.app"
     // plus playStoreCtaLabel in both locales.
