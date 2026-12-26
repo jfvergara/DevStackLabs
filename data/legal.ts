@@ -124,18 +124,26 @@ export const privacyPolicies: Record<string, PrivacyPolicy> = {
     },
   },
   rentapro: {
-    lastUpdated: "2026-12-18",
+    lastUpdated: "2026-12-26",
     paragraphs: {
       en: [
         "Renta Pro does not collect or send personal data to external servers. All information you enter (properties, tenants, leases, charges, payments, receipts, expenses, your details) is stored only on your device.",
         "Your tenants' information, including names, phone numbers, ID details, and payment history, never leaves your phone: the app has no server to send it to.",
         "Renta Pro does not process payments or move money. It only records payments you received outside the app.",
+        "Reminders are local notifications scheduled on your phone. They only reach you, the landlord; tenants never receive them.",
+        "A backup is a file you save wherever you choose. DevStackLabs never receives it.",
+        "The app only asks for access to your photos so you can pick your logo and attach payment proofs. Those photos are copied into the app's own storage on your phone and are never uploaded.",
+        "The one-time purchase that unlocks the app is processed by the store (App Store or Google Play); Renta Pro does not receive or store your payment details.",
         "We do not use third-party analytics or advertising. We do not share data with third parties.",
       ],
       es: [
         "Renta Pro no recopila ni envía datos personales a servidores externos. Toda la información que introduces (inmuebles, inquilinos, contratos, cargos, pagos, recibos, gastos, tus datos) se guarda únicamente en tu dispositivo.",
         "La información de tus inquilinos, incluidos nombres, teléfonos, datos de identificación e historial de pagos, nunca sale de tu teléfono: la app no tiene un servidor al cual enviarla.",
         "Renta Pro no procesa pagos ni mueve dinero. Solo registra los pagos que recibiste fuera de la app.",
+        "Los avisos son notificaciones locales programadas en tu teléfono. Solo te llegan a ti, el arrendador; tus inquilinos nunca los reciben.",
+        "El respaldo es un archivo que guardas donde tú decides. DevStackLabs nunca lo recibe.",
+        "La app solo pide acceso a tus fotos para que elijas tu logo y adjuntes comprobantes de pago. Esas fotos se copian al espacio de la app en tu teléfono y nunca se suben a ningún lado.",
+        "La compra única que desbloquea la app la procesa la tienda (App Store o Google Play); Renta Pro no recibe ni guarda tus datos de pago.",
         "No utilizamos analytics de terceros ni publicidad. No compartimos datos con terceros.",
       ],
     },
