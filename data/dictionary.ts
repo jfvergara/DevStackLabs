@@ -190,7 +190,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       heroHighlights: ["One-time payment", "No subscriptions", "Try it free"],
       pricingTitle: "Pay once. No subscriptions.",
       pricingDescription:
-        "Most business apps charge you every month, whether you use them or not. Ours don't. Try the app with your first document, and if it works for you, unlock it with a single payment.",
+        "Most business apps charge you every month, whether you use them or not. Ours don't. Try the app with 3 free documents, and if it works for you, unlock it with a single payment.",
       pricingPoints: [
         "No monthly fees or annual renewals",
         "No automatic charges to your card",
@@ -312,12 +312,12 @@ const dictionaries: Record<Locale, Dictionary> = {
       comingSoonDescription: "Write to us and we will let you know the day it is available.",
       notifyMe: "Notify me",
       notifySubject: "Let me know when {name} is available",
-      priceDetail: "Your first document is free. Then you pay once and it's unlocked.",
+      priceDetail: "Your first 3 documents are free. Then you pay once and it's yours for good.",
       pricingTitle: "One price, paid once",
       pricingCompare:
         "A subscription is paid 12 times a year, whether you use the app or not. With {name} you pay once and that's it.",
       pricingPoints: [
-        "Download it and create your first document for free",
+        "Download it and create your first 3 documents for free",
         "Unlock it with a single payment",
         "No subscription, no renewals, no hidden fees",
       ],
@@ -331,7 +331,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         {
           question: "Can I try it before paying?",
           answer:
-            "Yes. Download it for free and create your first document without paying. If it works for you, unlock it from inside the app.",
+            "Yes. Download it for free and create your first 3 documents without paying. If it works for you, unlock it from inside the app.",
         },
         {
           question: "What if I change phones?",
@@ -442,7 +442,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       heroHighlights: ["Un solo pago", "Sin suscripciones", "Prueba gratis"],
       pricingTitle: "Pagas una vez. Sin suscripciones.",
       pricingDescription:
-        "Muchas apps para negocio te cobran cada mes, las uses o no. Las nuestras no. Prueba la app con tu primer documento y, si te sirve, la desbloqueas con un solo pago.",
+        "Muchas apps para negocio te cobran cada mes, las uses o no. Las nuestras no. Prueba la app con 3 documentos gratis y, si te sirve, la desbloqueas con un solo pago.",
       pricingPoints: [
         "Sin mensualidades ni renovaciones anuales",
         "Sin cargos automáticos a tu tarjeta",
@@ -564,12 +564,12 @@ const dictionaries: Record<Locale, Dictionary> = {
       comingSoonDescription: "Escríbenos y te avisamos el día que esté disponible.",
       notifyMe: "Avísame",
       notifySubject: "Avísenme cuando {name} esté disponible",
-      priceDetail: "Tu primer documento es gratis. Después pagas una vez y queda desbloqueada.",
+      priceDetail: "Tus primeros 3 documentos son gratis. Después pagas una sola vez y es tuya para siempre.",
       pricingTitle: "Un precio, una sola vez",
       pricingCompare:
         "Una suscripción se paga 12 veces al año, uses la app o no. Con {name} pagas una sola vez y listo.",
       pricingPoints: [
-        "Descárgala y crea tu primer documento gratis",
+        "Descárgala y crea tus primeros 3 documentos gratis",
         "Desbloquéala con un solo pago",
         "Sin suscripción, sin renovaciones y sin cargos escondidos",
       ],
@@ -583,7 +583,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         {
           question: "¿Puedo probarla antes de pagar?",
           answer:
-            "Sí. Descárgala gratis y crea tu primer documento sin pagar. Si te sirve, la desbloqueas desde la misma app.",
+            "Sí. Descárgala gratis y crea tus primeros 3 documentos sin pagar. Si te sirve, la desbloqueas desde la misma app.",
         },
         {
           question: "¿Qué pasa si cambio de celular?",

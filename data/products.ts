@@ -63,9 +63,9 @@ const productRecords: ProductRecord[] = [
     content: {
       en: {
         audience: "For contractors and service businesses",
-        tagline: "Clear quotes, estimates, and invoices for your business.",
+        tagline: "Quotes, estimates, and invoices as a PDF with your logo. Pay once, no subscription.",
         shortDescription:
-          "App for creating quotes, estimates, and invoices clearly and professionally. For contractors and small businesses. Works offline; your data stays on your phone. No ads.",
+          "Try it free with 3 documents, then pay once and it's yours for good: no subscription, no account. Quotes, estimates, and invoices for contractors, even offline on the job site. No ads.",
         overview:
           "ObraClaro is an app to create quotes, estimates, and invoices clearly and professionally. Built for contractors, small businesses, and service providers who need professional documents in minutes, without hassle.",
         problem:
@@ -86,12 +86,12 @@ const productRecords: ProductRecord[] = [
           "Works in English, Spanish, French, and Portuguese, with US dollars, euros, pounds, reais, pesos, and more",
         ],
         screenshots: [
-          { title: "Your business in order", caption: "Keep clients, business details, and documents in one place.", imagePath: "/obraclaro/en/home.png" },
-          { title: "Manage your clients", caption: "Manage clients from the same app.", imagePath: "/obraclaro/en/clientes.png" },
-          { title: "Quote with clarity", caption: "Quotes, estimates, and invoices in one place.", imagePath: "/obraclaro/en/documentos.png" },
-          { title: "Configure your business", caption: "Business details, logo, and bank accounts.", imagePath: "/obraclaro/en/perfil-negocio.png" },
-          { title: "Automatic calculations", caption: "Subtotal, tax, and total ready in an instant.", imagePath: "/obraclaro/en/factura-editor.png" },
-          { title: "Share professional documents", caption: "Export as PDF or image from your phone.", imagePath: "/obraclaro/en/factura-pdf.png" },
+          { title: "Quote with every line clear", caption: "Quantities, units, and prices. Subtotal, tax, and total add up on their own.", imagePath: "/obraclaro/en/factura-editor.png" },
+          { title: "A professional PDF with your logo", caption: "Share it on WhatsApp or by email, or print it, in seconds.", imagePath: "/obraclaro/en/factura-pdf.png" },
+          { title: "Quotes, estimates, and invoices", caption: "Every document in one place, with its status at a glance.", imagePath: "/obraclaro/en/documentos.png" },
+          { title: "Your clients, always with you", caption: "Add, edit, and search clients without leaving the quote.", imagePath: "/obraclaro/en/clientes.png" },
+          { title: "Your business on every document", caption: "Logo, business details, and bank accounts, set up once.", imagePath: "/obraclaro/en/perfil-negocio.png" },
+          { title: "Works offline, pay once", caption: "Everything stays on your phone. No subscription and no account.", imagePath: "/obraclaro/en/home.png" },
         ],
         primaryCtaLabel: "Download on App Store",
         secondaryCtaLabel: "Support",
@@ -101,7 +101,7 @@ const productRecords: ProductRecord[] = [
         tagline:
           "Cotiza y factura con documentos que cierran el trato, desde el celular y en minutos.",
         shortDescription:
-          "Cotizaciones, presupuestos y facturas en PDF para contratistas y negocios de servicio. Funciona sin internet en obra; tus datos quedan en tu iPhone. Sin publicidad.",
+          "Pruébala gratis con 3 documentos y después pagas una sola vez: sin suscripción ni cuenta. Cotizaciones, presupuestos y facturas en PDF para contratistas, aun sin internet en obra. Sin publicidad.",
         overview:
           "En obra no sobra tiempo para armar presupuestos en hojas sueltas ni pelear con formatos. ObraClaro concentra clientes, datos del negocio y documentos en una sola app para que armes cotizaciones, presupuestos y facturas con tu logo y cuentas bancarias, listos para mandar por WhatsApp o imprimir. Pensada para maestros, contratistas, electricistas, plomeros y cualquier negocio que cobra por trabajo bien explicado.",
         problem:
@@ -122,37 +122,12 @@ const productRecords: ProductRecord[] = [
           "Disponible en español, inglés, francés y portugués, con pesos, dólares, euros, libras, reales y más monedas",
         ],
         screenshots: [
-          {
-            title: "Tu negocio, a un toque",
-            caption:
-              "Clientes, datos del negocio y documentos en un solo lugar: menos saltos entre apps y más tiempo en lo que factura.",
-            imagePath: "/obraclaro/es/home.png",
-          },
-          {
-            title: "Cartera de clientes siempre contigo",
-            caption: "Alta, edición y búsqueda sin salir del flujo de cotización.",
-            imagePath: "/obraclaro/es/clientes.png",
-          },
-          {
-            title: "Del presupuesto a la factura, sin fricción",
-            caption: "Cotizaciones, presupuestos y facturas ordenados y listos para enviar.",
-            imagePath: "/obraclaro/es/documentos.png",
-          },
-          {
-            title: "Cara profesional en cada envío",
-            caption: "Logo, razón social y cuentas bancarias: configuras una vez y aplica a todo.",
-            imagePath: "/obraclaro/es/perfil-negocio.png",
-          },
-          {
-            title: "Números que cierran solos",
-            caption: "Subtotal, IVA y total se actualizan mientras cargas líneas, sin planilla aparte.",
-            imagePath: "/obraclaro/es/factura-editor.png",
-          },
-          {
-            title: "Comparte y cobra más rápido",
-            caption: "PDF o imagen listos para WhatsApp, impresión o archivo en segundos.",
-            imagePath: "/obraclaro/es/factura-pdf.png",
-          },
+          { title: "Cotiza con cada concepto claro", caption: "Cantidades, unidades y precios. Subtotal, IVA y total se calculan solos.", imagePath: "/obraclaro/es/factura-editor.png" },
+          { title: "Un PDF profesional con tu logo", caption: "Compártelo por WhatsApp o correo, o imprímelo, en segundos.", imagePath: "/obraclaro/es/factura-pdf.png" },
+          { title: "Cotizaciones, presupuestos y facturas", caption: "Todos tus documentos en un solo lugar, con su estado a la vista.", imagePath: "/obraclaro/es/documentos.png" },
+          { title: "Tus clientes siempre contigo", caption: "Alta, edición y búsqueda sin salir de la cotización.", imagePath: "/obraclaro/es/clientes.png" },
+          { title: "Tu negocio en cada documento", caption: "Logo, datos del negocio y cuentas bancarias: los configuras una vez.", imagePath: "/obraclaro/es/perfil-negocio.png" },
+          { title: "Sin internet y un solo pago", caption: "Todo se queda en tu celular. Sin suscripción y sin cuenta.", imagePath: "/obraclaro/es/home.png" },
         ],
         primaryCtaLabel: "Descargar en App Store",
         secondaryCtaLabel: "Soporte",
@@ -174,7 +149,7 @@ const productRecords: ProductRecord[] = [
         audience: "For auto repair shops and mechanics",
         tagline: "Quotes, repair estimates, and invoices with vehicle details. Pay once, no subscription.",
         shortDescription:
-          "Pay once, keep it forever: no subscription, no account. Quotes, estimates, and invoices with vehicle details, WhatsApp updates for your customers, even offline.",
+          "Try it free with 3 documents, then pay once and it's yours for good: no subscription, no account. Quotes, estimates, and invoices with vehicle details and WhatsApp updates, even offline.",
         overview:
           "Taller Pro is the app for quoting, estimating, and invoicing repair jobs from your iPhone or iPad. Add the plate, make, model, and mileage, list parts and labor, and tax and totals add up on their own. Track every job as in service, ready, or paid, let the customer know on WhatsApp when the car is in and when it is ready, and send a PDF with your logo and bank details. Made for repair shops, auto electricians, tire shops, parts stores, motorcycle shops, and mobile mechanics.",
         problem:
@@ -211,7 +186,7 @@ const productRecords: ProductRecord[] = [
         tagline:
           "Cotiza, presupuesta y factura con los datos del vehículo. Un solo pago, sin suscripción.",
         shortDescription:
-          "Pagas una sola vez y es tuya para siempre: sin suscripción ni cuenta. Cotizaciones, presupuestos y facturas con datos del vehículo y avisos por WhatsApp, aun sin internet.",
+          "Pruébala gratis con 3 documentos y después pagas una sola vez: sin suscripción ni cuenta. Cotizaciones, presupuestos y facturas con datos del vehículo y avisos por WhatsApp, aun sin internet.",
         overview:
           "En el taller no sobra tiempo para armar cotizaciones en hojas sueltas. Con Taller Pro capturas placas, modelo y kilometraje, agregas refacciones y mano de obra, y el IVA y el total se calculan solos. Sigues cada trabajo (en servicio, listo o cobrado), avisas al cliente por WhatsApp cuando su auto ingresa y cuando está listo, y mandas un PDF con tu logo y tus cuentas bancarias. Pensada para talleres mecánicos, eléctricos, llanteras, refaccionarias, talleres de motos y mecánicos a domicilio.",
         problem:
