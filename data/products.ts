@@ -257,49 +257,50 @@ const productRecords: ProductRecord[] = [
     iconPath: "/floreriapro-icon.png",
     content: {
       en: {
-        audience: "For flower shops",
-        tagline: "Quotes, event estimates, and invoices for your flower shop, with order details.",
+        audience: "For flower shops and florists",
+        tagline: "Arrangement quotes, event estimates, and invoices with order details. Pay once, no subscription.",
         shortDescription:
-          "Quote, estimate, and invoice floral work with order details. Works offline; your data stays on your phone. No ads.",
+          "Try it free with 3 documents, then pay once and it's yours for good: no subscription, no account. Quotes, estimates, and invoices with order details, customer updates by text or WhatsApp, even offline.",
         overview:
-          "Florería Pro is an app for creating arrangement quotes, event estimates, and invoices clearly and professionally. Built for neighborhood flower shops, independent florists, event work, and funeral service who need documents ready in minutes, without hassle.",
+          "Florería Pro is the app for quoting arrangements, estimating events, and invoicing from your iPhone or iPad. Add the occasion, recipient, delivery date, and place, list stems, arrangements, and delivery, and tax and totals add up on their own. Track every order as in preparation, ready, or paid, let the customer know by text or WhatsApp, and send a PDF with your logo and bank details. Made for neighborhood flower shops, independent florists, wedding and event florists, and sympathy work.",
         problem:
-          "Everything is stored locally on your device. You don't need internet to create or edit documents. Ideal for the counter, events, or deliveries. No third-party analytics or advertising; we don't share data with third parties.",
+          "Everything is stored on your device: no internet and no account needed, so it works at the counter, at the venue, or on a delivery. No third-party analytics or advertising; we don't share data with third parties.",
         category: "Mobile app",
         targetUsers: [
           "Neighborhood flower shops and independent florists",
-          "Event work: weddings, quinceañeras, corporate orders",
-          "Funeral service, hospital deliveries, and home delivery",
+          "Wedding and event florists: weddings, quinceañeras, corporate orders",
+          "Sympathy work, hospital deliveries, and home delivery",
         ],
         keyFeatures: [
-          "Create arrangement quotes, event estimates, and invoices with multiple lines, quantities, units, and prices",
-          "Optional order details on each document: occasion, recipient, delivery date, and delivery place",
-          "Manage clients from the same app",
-          "Set up your flower shop profile, logo, and bank accounts",
-          "Calculate subtotal, tax, and total automatically",
-          "Export as PDF or image and work offline on your phone",
+          "Arrangement quotes, event estimates, and invoices with floral units: arrangement, bouquet, wreath, centerpiece, stem, dozen",
+          "Order details on each document: occasion, recipient, delivery date, and place",
+          "Every order tracked as in preparation, ready, or paid",
+          "Customer updates by text message or WhatsApp in one tap",
+          "Supply lists for Valentine's Day, Mother's Day, or your weekly buying",
+          "PDF with your logo and bank details, with Share and Print buttons",
+          "Works offline in English, Spanish, French, and Portuguese, with US dollars, euros, pounds, reais, pesos, and more",
         ],
         screenshots: [
-          { title: "Your flower shop in order", caption: "Clients, shop profile, and documents in one place.", imagePath: "/floreriapro/home.png" },
-          { title: "Manage your clients", caption: "Manage clients from the same app.", imagePath: "/floreriapro/clientes.png" },
-          { title: "Quote the arrangement", caption: "Arrangement quotes, event estimates, and invoices in one place.", imagePath: "/floreriapro/documentos.png" },
-          { title: "Order details on every document", caption: "Occasion, recipient, delivery date, and delivery place.", imagePath: "/floreriapro/documento-editor.png" },
-          { title: "Supply notes for each event", caption: "Track what's still missing before the arrangement goes out.", imagePath: "/floreriapro/notas.png" },
-          { title: "Share professionally", caption: "Export as PDF or image from your phone.", imagePath: "/floreriapro/cotizacion-pdf.png" },
+          { title: "Quotes with order details", caption: "Occasion, recipient, delivery date, and place. Tax and total add up on their own.", imagePath: "/floreriapro/en/pedido.png" },
+          { title: "A professional PDF with your logo", caption: "Text it, email it, or print it in seconds.", imagePath: "/floreriapro/en/cotizacion-pdf.png" },
+          { title: "Every order at a glance", caption: "Arrangements, events, and sympathy work: in preparation, ready, or paid.", imagePath: "/floreriapro/en/documentos.png" },
+          { title: "Works offline", caption: "Customers and documents stay on your phone. No account needed.", imagePath: "/floreriapro/en/inicio.png" },
+          { title: "Supply lists for every date", caption: "Plan your Valentine's Day buying and share the list in one tap.", imagePath: "/floreriapro/en/insumos.png" },
+          { title: "Pay once, no subscription", caption: "Try it free with 3 documents. Your logo and bank details on every document.", imagePath: "/floreriapro/en/perfil.png" },
         ],
         primaryCtaLabel: "Download on App Store",
         secondaryCtaLabel: "Support",
       },
       es: {
-        audience: "Para florerías",
+        audience: "Para florerías y floristas",
         tagline:
-          "Cotiza, presupuesta y factura los arreglos de tu florería, con datos del pedido.",
+          "Cotiza arreglos, presupuesta eventos y factura con los datos del pedido. Un solo pago, sin suscripción.",
         shortDescription:
-          "Cotizaciones, presupuestos y facturas para tu florería, con datos del pedido. Funciona sin internet; tus datos quedan en tu celular. Sin publicidad.",
+          "Pruébala gratis con 3 documentos y después pagas una sola vez: sin suscripción ni cuenta. Cotizaciones, presupuestos y facturas con datos del pedido y avisos por WhatsApp, aun sin internet.",
         overview:
-          "En la florería el pedido entra por teléfono, por WhatsApp o en el mostrador, y hay que cotizarlo mientras se atiende al siguiente cliente. Florería Pro concentra clientes, datos de la florería y documentos en una sola app para que armes cotizaciones de arreglo, presupuestos de evento y facturas con datos del pedido, tu logo y cuentas bancarias, listos para mandar por WhatsApp o imprimir. Pensada para florerías de barrio, floristas independientes, eventos y servicio funeral.",
+          "En la florería el pedido entra por teléfono, por WhatsApp o en el mostrador, y hay que cotizarlo mientras se atiende al siguiente cliente. Florería Pro te deja armar cotizaciones de arreglo, presupuestos de evento y facturas con la ocasión, el destinatario, la fecha y el lugar de entrega, desde tu iPhone o iPad. Sigue cada pedido en preparación, listo y cobrado, avisa al cliente por WhatsApp o SMS y manda un PDF con tu logo y tus cuentas bancarias. Pensada para florerías de barrio, floristas independientes, bodas, XV años y servicio funeral.",
         problem:
-          "Tu información vive en tu dispositivo: puedes crear y editar sin depender de la señal (ideal en el mostrador, en el evento o en la entrega). Sin publicidad, sin analítica de terceros y sin compartir datos con terceros.",
+          "Tu información vive en tu dispositivo: sin internet y sin cuenta, funciona en el mostrador, en el salón del evento o en la entrega. Sin publicidad, sin analítica de terceros y sin compartir datos con terceros.",
         category: "App móvil",
         targetUsers: [
           "Florerías de barrio y floristas independientes",
@@ -307,48 +308,21 @@ const productRecords: ProductRecord[] = [
           "Servicio funeral, entregas a hospital y a domicilio",
         ],
         keyFeatures: [
-          "Documentos con varias líneas, cantidades, unidades y precios: el cliente entiende qué paga (flor, base, mano de obra o entrega) y tú cobras con respaldo claro",
-          "Datos opcionales del pedido en cada documento: ocasión, destinatario, fecha y lugar de entrega",
-          "Clientes en un solo lugar: datos y contexto a mano para seguimiento y nuevos pedidos",
-          "Identidad de tu florería en cada PDF: logo, datos y cuentas bancarias configurados una vez",
-          "Subtotal, IVA y total calculados al instante: menos errores manuales y menos vueltas con el cliente",
-          "Exporta en PDF o imagen y trabaja sin internet: WhatsApp, impresión o archivo, incluso en el evento o en la entrega",
+          "Cotizaciones de arreglo, presupuestos de evento y facturas con unidades florales: arreglo, ramo, corona, centro, tallo, docena",
+          "Datos del pedido en cada documento: ocasión, destinatario, fecha y lugar de entrega",
+          "Cada pedido a la vista: en preparación, listo o cobrado",
+          "Avisos al cliente por WhatsApp o SMS con un toque",
+          "Listas de insumos para el 14 de febrero, el Día de las Madres o la compra semanal",
+          "PDF con tu logo y cuentas bancarias, con botones para Compartir e Imprimir",
+          "Funciona sin internet en español, inglés, francés y portugués, con pesos, dólares, euros, libras, reales y más monedas",
         ],
         screenshots: [
-          {
-            title: "Tu florería en orden",
-            caption:
-              "Clientes, perfil de la florería y documentos en un solo lugar: menos saltos entre apps y más tiempo en el arreglo.",
-            imagePath: "/floreriapro/home.png",
-          },
-          {
-            title: "Cartera de clientes siempre contigo",
-            caption: "Alta, edición y búsqueda sin salir del flujo de cotización.",
-            imagePath: "/floreriapro/clientes.png",
-          },
-          {
-            title: "Cotiza el arreglo",
-            caption:
-              "Cotizaciones de arreglo, presupuestos de evento y facturas ordenados y listos para enviar.",
-            imagePath: "/floreriapro/documentos.png",
-          },
-          {
-            title: "Datos del pedido en cada documento",
-            caption:
-              "Ocasión, destinatario, fecha y lugar de entrega: el cliente confirma el pedido sin llamadas de más.",
-            imagePath: "/floreriapro/documento-editor.png",
-          },
-          {
-            title: "Notas de insumos para cada evento",
-            caption:
-              "Lo que falta comprar para el arreglo, marcado y a la vista antes de la entrega.",
-            imagePath: "/floreriapro/notas.png",
-          },
-          {
-            title: "Comparte profesional",
-            caption: "PDF o imagen listos para WhatsApp, impresión o archivo en segundos.",
-            imagePath: "/floreriapro/cotizacion-pdf.png",
-          },
+          { title: "Cotiza con los datos del pedido", caption: "Ocasión, destinatario, fecha y lugar de entrega. Subtotal, IVA y total al instante.", imagePath: "/floreriapro/es/pedido.png" },
+          { title: "Un PDF profesional con tu logo", caption: "Mándalo por WhatsApp o imprímelo en segundos.", imagePath: "/floreriapro/es/cotizacion-pdf.png" },
+          { title: "Cada pedido a la vista", caption: "Arreglos, eventos y coronas: en preparación, listo o cobrado.", imagePath: "/floreriapro/es/documentos.png" },
+          { title: "Funciona sin internet", caption: "Clientes y documentos se guardan en tu celular. Sin cuentas.", imagePath: "/floreriapro/es/inicio.png" },
+          { title: "Lista de insumos para cada fecha", caption: "Arma la compra del 14 de febrero y compártela por WhatsApp.", imagePath: "/floreriapro/es/insumos.png" },
+          { title: "Un solo pago, sin suscripción", caption: "Pruébala gratis con 3 documentos. Tu logo y tus cuentas en cada documento.", imagePath: "/floreriapro/es/perfil.png" },
         ],
         primaryCtaLabel: "Descargar en App Store",
         secondaryCtaLabel: "Soporte",
