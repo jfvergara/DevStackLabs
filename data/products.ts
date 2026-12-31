@@ -340,9 +340,9 @@ const productRecords: ProductRecord[] = [
     content: {
       en: {
         audience: "For catering and event services",
-        tagline: "Quote per guest, track the deposit, keep your event calendar.",
+        tagline: "Quote per guest, track the deposit, text your client when the event is booked. Pay once, no subscription.",
         shortDescription:
-          "Quotes, estimates, and invoices for catering and event services, with per-guest pricing, deposit tracking, and an event calendar. Works offline; your data stays on your phone. No ads.",
+          "Try it free with 3 documents, then pay once and it's yours for good: no subscription, no account. Quotes, estimates, and invoices for catering and events, with per-guest pricing, deposit tracking, and client updates by text or WhatsApp, even offline.",
         overview:
           "In catering, the guest count changes until the last week and the deposit is what keeps the business going. Banquete Pro recalculates the whole quote when the number of guests changes, keeps the deposit and the balance due in plain sight on screen and in the PDF, and lists your events by date so you know what you have on Saturday and for how many people. Made for catering services, taquizas, banquet halls, and waiters who quote on their own.",
         problem:
@@ -358,25 +358,26 @@ const productRecords: ProductRecord[] = [
           "Deposit and balance due: record what you received and keep the balance visible, also in the PDF",
           "Event calendar: events by date, with the total guests for the next 7 days",
           "Cost per guest: the number your client always asks for",
+          "Client updates by text or WhatsApp in one tap: when the event is booked and when it was served, with the balance due",
           "Subtotal, tax, and total calculated automatically",
-          "Export as PDF or image and work offline on your phone",
+          "Export as PDF or image and work offline, in English, Spanish, French, and Portuguese, with US dollars, euros, pounds, reais, pesos, and more",
         ],
         screenshots: [
-          { title: "Quote per guest", caption: "Change the number of guests and the quote recalculates.", imagePath: "/banquetepro/por-invitado.png" },
-          { title: "Deposit and balance", caption: "Record what you received and keep the balance in view, also in the PDF.", imagePath: "/banquetepro/anticipo-saldo.png" },
-          { title: "Event calendar", caption: "What you have on Saturday, and for how many guests.", imagePath: "/banquetepro/agenda.png" },
-          { title: "Professional PDF", caption: "Your logo, event details, deposit, and balance, ready to send.", imagePath: "/banquetepro/cotizacion-pdf.png" },
-          { title: "All your documents", caption: "Quotes, estimates, and invoices by month, with their status.", imagePath: "/banquetepro/documentos.png" },
-          { title: "Everything at hand", caption: "New document, clients, and calendar from the home screen.", imagePath: "/banquetepro/inicio.png" },
+          { title: "Quotes with event details", caption: "Type, date, venue, and guests. Change the guest count and everything recalculates.", imagePath: "/banquetepro/en/cotizacion.png" },
+          { title: "A professional PDF with your logo", caption: "With deposit and balance due. Text it, email it, or print it.", imagePath: "/banquetepro/en/cotizacion-pdf.png" },
+          { title: "Text your client in one tap", caption: "Or use WhatsApp: when the event is booked and when it's served, with the balance due.", imagePath: "/banquetepro/en/aviso.png" },
+          { title: "Every event at a glance", caption: "Upcoming, served, or collected.", imagePath: "/banquetepro/en/documentos.png" },
+          { title: "Your event schedule", caption: "The next 7 days with the total guest count and each event's balance.", imagePath: "/banquetepro/en/agenda.png" },
+          { title: "Pay once, no subscription", caption: "Try it free with 3 documents. Works offline, no account needed.", imagePath: "/banquetepro/en/perfil.png" },
         ],
         primaryCtaLabel: "Download on App Store",
         secondaryCtaLabel: "Support",
       },
       es: {
         audience: "Para banquetes y eventos",
-        tagline: "Cotiza por invitado, cobra el anticipo, lleva tu agenda.",
+        tagline: "Cotiza por invitado, cobra el anticipo y avisa al cliente por WhatsApp o SMS. Un solo pago, sin suscripción.",
         shortDescription:
-          "Cotizaciones, presupuestos y facturas para servicios de banquetes, con precio por invitado, control de anticipo y agenda de eventos. Funciona sin internet; tus datos quedan en tu celular. Sin publicidad.",
+          "Pruébala gratis con 3 documentos y después pagas una sola vez: sin suscripción ni cuenta. Cotizaciones, presupuestos y facturas para banquetes y eventos, con precio por invitado, anticipo y avisos por WhatsApp o SMS, aun sin internet.",
         overview:
           "En los banquetes el número de invitados cambia hasta la última semana y el anticipo es lo que sostiene el negocio. Banquete Pro recalcula todo el presupuesto cuando cambia el número de invitados, deja el anticipo y el saldo a la vista en pantalla y en el PDF, y ordena tus eventos por fecha para que sepas qué tienes el sábado y para cuántos. Pensada para servicios de banquetes, taquizas, catering, salones y meseros que cotizan por su cuenta.",
         problem:
@@ -392,16 +393,17 @@ const productRecords: ProductRecord[] = [
           "Anticipo y saldo: registra lo recibido y deja el saldo por pagar a la vista, también en el PDF",
           "Agenda de eventos: tus eventos por fecha, con la suma de invitados de los próximos 7 días",
           "Costo por invitado: el número que tu cliente siempre pregunta",
+          "Avisos al cliente por WhatsApp o SMS con un toque: cuando su evento queda apartado y cuando se realizó, con el saldo pendiente",
           "Subtotal, IVA y total calculados al instante: menos errores y menos vueltas con el cliente",
           "Exporta en PDF o imagen y trabaja sin internet: WhatsApp, impresión o archivo, incluso en el salón",
         ],
         screenshots: [
-          { title: "Cotiza por invitado", caption: "Cambia el número de personas y el presupuesto se recalcula solo.", imagePath: "/banquetepro/por-invitado.png" },
-          { title: "Anticipo y saldo", caption: "Registra lo recibido y deja el saldo a la vista, también en el PDF.", imagePath: "/banquetepro/anticipo-saldo.png" },
-          { title: "Agenda de eventos", caption: "Qué tienes el sábado, y para cuántos invitados.", imagePath: "/banquetepro/agenda.png" },
-          { title: "PDF profesional", caption: "Tu logo, datos del evento, anticipo y saldo, listo para enviar.", imagePath: "/banquetepro/cotizacion-pdf.png" },
-          { title: "Todos tus documentos", caption: "Cotizaciones, presupuestos y facturas por mes, con su estado.", imagePath: "/banquetepro/documentos.png" },
-          { title: "Todo a la mano", caption: "Nuevo documento, clientes y agenda desde el inicio.", imagePath: "/banquetepro/inicio.png" },
+          { title: "Cotiza con los datos del evento", caption: "Tipo, fecha, lugar e invitados. Cambia los invitados y todo se recalcula solo.", imagePath: "/banquetepro/es/cotizacion.png" },
+          { title: "Un PDF profesional con tu logo", caption: "Con anticipo y saldo por pagar. Mándalo por WhatsApp o imprímelo.", imagePath: "/banquetepro/es/cotizacion-pdf.png" },
+          { title: "Avisa al cliente por WhatsApp o SMS", caption: "Cuando su evento queda apartado y cuando se realizó, con el saldo pendiente.", imagePath: "/banquetepro/es/aviso.png" },
+          { title: "Cada evento a la vista", caption: "Por realizar, realizado o cobrado.", imagePath: "/banquetepro/es/documentos.png" },
+          { title: "Tu agenda de eventos", caption: "Los próximos 7 días con la suma de invitados y el saldo de cada evento.", imagePath: "/banquetepro/es/agenda.png" },
+          { title: "Un solo pago, sin suscripción", caption: "Pruébala gratis con 3 documentos. Funciona sin internet y sin cuentas.", imagePath: "/banquetepro/es/perfil.png" },
         ],
         primaryCtaLabel: "Descargar en App Store",
         secondaryCtaLabel: "Soporte",
